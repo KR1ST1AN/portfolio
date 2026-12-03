@@ -109,7 +109,8 @@ main,footer{position:relative;z-index:2;max-width:1400px;margin-inline:auto}
 .lg-track.drag{cursor:grabbing;scroll-snap-type:none}
 .lg-track.drag img{pointer-events:none}
 .lg-slide{flex:0 0 min(84vw,1080px);aspect-ratio:16/10;scroll-snap-align:center;position:relative;border-radius:clamp(20px,2.4vw,32px);overflow:hidden;margin:0;background:#0b0a08;transform:scale(.9);opacity:.4;transition:transform .7s var(--ease),opacity .7s var(--ease);user-select:none}
-.lg-slide.on{transform:none;opacity:1}
+.lg-slide.on{transform:scale(var(--sqx,1),var(--sqy,1));opacity:1}
+.lg-track.rubbing .lg-slide{transition:opacity .7s var(--ease)}
 .lg-slide img{width:100%;height:100%;object-fit:cover;display:block;transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.34);will-change:transform}
 .lg-frost{position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;--f:clamp(26px,3.6vw,52px);background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 40%,rgba(255,255,255,.08));-webkit-backdrop-filter:blur(18px) saturate(170%) brightness(1.15);backdrop-filter:blur(18px) saturate(170%) brightness(1.15);-webkit-mask:linear-gradient(to right,#000,transparent var(--f)),linear-gradient(to left,#000,transparent var(--f)),linear-gradient(to bottom,#000,transparent var(--f)),linear-gradient(to top,#000,transparent var(--f));mask:linear-gradient(to right,#000,transparent var(--f)) add,linear-gradient(to left,#000,transparent var(--f)) add,linear-gradient(to bottom,#000,transparent var(--f)) add,linear-gradient(to top,#000,transparent var(--f))}
 @media (max-width:760px){.lg-frost{--f:22px}}
@@ -133,6 +134,20 @@ html.lg-refract .glass{backdrop-filter:url(#lgRefract) blur(10px) saturate(180%)
 /* experience */
 .xp{list-style:none;margin:0;padding:0 0 0 52px;position:relative;--fill:0%;--pad:clamp(28px,4vw,44px);--rail:52px;border-bottom:2px solid var(--line2);transition:border-color .6s}
 .xp.done{border-bottom-color:#fff}
+#experience{position:relative}
+.xp.pfx::before{background:none}
+.xp-fx{position:absolute;pointer-events:none;z-index:0}
+.xp.pfx,.xp.pfx.done{border-bottom-color:var(--line2)}
+.xp.pfx::before{top:auto;left:10px;right:0;bottom:-2px;width:auto;height:2px;background:linear-gradient(90deg,#FFF6DC,#F3DDA0 18%,#E8C15A 55%,rgba(232,193,90,.35));box-shadow:0 0 10px 1px rgba(232,193,90,.45);clip-path:inset(-14px 100% -14px 0);transition:clip-path .5s var(--ease)}
+.xp.pfx.done::before{clip-path:inset(-14px 0 -14px 0);transition:clip-path .85s cubic-bezier(.16,1,.3,1) .08s}
+@property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
+.xp.pfx .xp-row::after{transform:none;border-color:transparent;--ra:0deg;background:radial-gradient(circle,#FFF6DC 0 2.5px,rgba(232,193,90,.55) 3.5px,var(--ink) 5.5px,var(--ink) 7.4px,transparent 8px),conic-gradient(#F3DDA0 var(--ra),rgba(237,232,220,.14) 0);background-origin:border-box;transition:opacity .35s,box-shadow .6s .5s}
+.xp.pfx .xp-row.on::after{box-shadow:0 0 0 5px rgba(232,193,90,.12),0 0 18px 2px rgba(232,193,90,.5);animation:xpRing .9s cubic-bezier(.6,0,.25,1) forwards,xpBump .45s var(--ease) .85s}
+@keyframes xpRing{from{--ra:0deg}to{--ra:360deg}}
+@keyframes xpBump{50%{transform:scale(1.18)}}
+.xp.pfx::after{transform:none;border-color:transparent;--ra:0deg;background:radial-gradient(circle,#FFF6DC 0 2px,var(--ink) 3.5px,var(--ink) 4.6px,transparent 5.1px),conic-gradient(#F3DDA0 var(--ra),rgba(237,232,220,.14) 0);background-origin:border-box;transition:opacity .35s,box-shadow .6s .5s}
+.xp.pfx.done::after{box-shadow:0 0 16px 2px rgba(232,193,90,.5);animation:xpRing .8s cubic-bezier(.6,0,.25,1) forwards,xpBump .45s var(--ease) .75s}
+@keyframes xpPop{0%{transform:scale(.3)}45%{transform:scale(1.45)}100%{transform:none}}
 .xp::before{content:"";position:absolute;left:9px;top:calc(var(--pad) + 9px);bottom:0;width:2px;background:linear-gradient(#fff var(--fill),var(--line2) var(--fill))}
 .xp::after{content:"";position:absolute;left:3px;bottom:-8px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;border:2px solid #fff;background:var(--ink);opacity:0;transform:scale(0);transition:opacity .3s,transform .5s var(--ease)}
 .xp.done::after{opacity:1;transform:none}
@@ -205,6 +220,10 @@ html.lg-refract .glass{backdrop-filter:url(#lgRefract) blur(10px) saturate(180%)
 .fl-stat b{font:500 clamp(1.3rem,2.2vw,1.9rem)/1 var(--f-m);white-space:nowrap;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--frost)}
 .fl-stat span{font:500 .66rem var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
 .fl-stat small{font-size:.78rem;color:var(--dim)}
+.fl-total{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 clamp(20px,3vw,36px)}
+.fl-total b{font:500 clamp(2.6rem,8vw,6.4rem)/1 var(--f-m);letter-spacing:-.05em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFF3D0,var(--au1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fl-total .u{font:500 .78rem var(--f-m);letter-spacing:.16em;text-transform:uppercase;color:var(--frost)}
+.fl-total small{flex-basis:100%;font-size:.86rem;color:var(--mist)}
 .fl-map{position:relative;margin-inline:calc(-1*var(--gut));touch-action:pan-y}
 .fl-map canvas{display:block;width:100%;height:auto}
 .fl-tip{position:absolute;left:0;top:0;pointer-events:none;background:rgba(10,10,9,.92);border:1px solid var(--line2);border-radius:8px;padding:9px 12px;font:.8rem/1.45 var(--f-b);color:var(--frost);min-width:150px;max-width:260px;transform:translate(-50%,calc(-100% - 14px));backdrop-filter:blur(6px)}
@@ -259,6 +278,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 /* cursor */
 .cursor{position:fixed;left:0;top:0;z-index:100;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease)}
 .cursor.big{width:52px;height:52px;margin:-26px 0 0 -26px}
+.cursor{transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),opacity .25s}
+.cursor.gone{opacity:0}
 
 /* editor */
 .scrim{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .4s}
@@ -349,6 +370,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
  </section>
  <section class="sec" id="flights">
   <div class="sec-head"><p class="eyebrow">Flight log <b id="flMeta"></b></p><h2 class="sec-title">Miles in the air</h2><p class="sec-note">Every flight I've logged in Flighty. Hover a route or an airport for details.</p></div>
+  <p class="fl-total" id="flTotal" hidden=""><b>0</b><span class="u">km in the air</span><small></small></p>
   <div class="fl-stats" id="flStats"></div>
   <div class="fl-map" id="flMap"><canvas id="flCanvas" role="img" aria-label="World map of flown routes"></canvas><div class="fl-tip" id="flTip" hidden=""></div></div>
   <p class="fl-status" id="flStatus" hidden=""></p>
@@ -370,7 +392,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
  <div class="ed-foot"><span class="ed-msg" id="edMsg">Changes go live for everyone who opens this page.</span><button class="ghost" type="button" id="edCancel">Cancel</button><button class="primary" type="button" id="edSave">Save &amp; publish</button></div>
 </aside>
 </div>
-<script type="application/json" id="state">{"v":1,"sample":false,"profile":{"name":"Kristian","role":"Monitoimimies","status":"Heit koodii","intro":"Meikäl o piru upee octavia. osaan mä duuniiki tehdä.","about":"Just a pawn, playing along, try'na do what's right 🗣️","email":"kristian@black.com","skills":["Creative person","Just a bit autistic","Driving","Fucking around","Finding out"],"links":[],"cta":"Please don't contact me.","ctaSecret":"But if you do, email me.","carLabel":"Horsepower","carValue":"318","carUnit":"hp","car3Value":"296","galleryTitle":"I’m also a mediocre chef 🧑🏼‍🍳"},"experience":[{"from":"2024","to":"Now","role":"Field Service Technician","company":"City of Helsinki","place":"Helsinki, Finland","summary":"Laiteasentaja Helsingin kaupungilla","fromM":"9"},{"from":"2023","to":"2023","role":"Motor Vehicle Operator","company":"FInnish Defence Forces","place":"On-Site","summary":"Served in the military for a year","fromM":"1","toM":"12"},{"from":"2022","to":"2022","role":"IT Technician","company":"HUS | Infocare","place":"On-site","summary":"I worked at Infocare (now Onitio) under the HUS account in Proactive Device Replacement. My tasks included replacing old computers and peripherals with new ones, using Active Directory, cross-connects, inventory management, and reaching out to customers.","fromM":"2","toM":"12"},{"from":"2021","to":"2021","role":"Electrician","company":"E-Avenue","place":"On-Site","summary":"","fromM":"9","toM":"12"},{"from":"2019","to":"2019","role":"Intern","company":"Prisma Jumbo","place":"On-Site","summary":"Summer Job, stocked shelves, helped customers. Yadi yadi yada","fromM":"7","toM":"8"},{"from":"2018","to":"2018","role":"Intern","company":"Finnair Sky Shop","place":"On-Site","summary":"Stocked shelves for a week","fromM":"2","toM":"2"}],"holdings":[{"sym":"XPL","amount":100000,"cost":null},{"sym":"ETH","amount":0.2,"cost":null},{"sym":"CRO","amount":146535,"cost":null},{"sym":"SUI","amount":85,"cost":null},{"sym":"BTC","amount":0.00036655,"cost":null},{"sym":"RENDER","amount":10.7832,"cost":null},{"sym":"AVAX","amount":1.83,"cost":null},{"sym":"USDT","amount":20846.49,"cost":null}],"flights":[{"d":"2011-07","a":"FIN","n":"61","f":"HEL","t":"HKG","ac":"Airbus A330-300"},{"d":"2011-07","a":"FIN","n":"8862","f":"HKG","t":"HEL","ac":""},{"d":"2011-12","a":"FIN","n":"961","f":"HEL","t":"DXB","ac":"Boeing 757-200"},{"d":"2011-12","a":"UAE","n":"412","f":"DXB","t":"SYD","ac":"Airbus A380-800"},{"d":"2012-01","a":"FIN","n":"8854","f":"ICN","t":"HEL","ac":""},{"d":"2012-01","a":"KAL","n":"122","f":"SYD","t":"ICN","ac":"Boeing 747-400"},{"d":"2018-03","a":"FIN","n":"141","f":"HEL","t":"BKK","ac":"Airbus A350-900"},{"d":"2018-03","a":"FIN","n":"146","f":"BKK","t":"HEL","ac":"Airbus A350-900"},{"d":"2018-12","a":"FIN","n":"1337","f":"HEL","t":"LHR","ac":"Airbus A321"},{"d":"2018-12","a":"FIN","n":"1336","f":"LHR","t":"HEL","ac":"Airbus A321"},{"d":"2019-02","a":"FIN","n":"7","f":"HEL","t":"MIA","ac":"Airbus A330-300"},{"d":"2019-02","a":"FIN","n":"8","f":"MIA","t":"HEL","ac":"Airbus A330-300"},{"d":"2019-10","a":"FIN","n":"11","f":"HEL","t":"SFO","ac":"Airbus A330-300"},{"d":"2019-10","a":"FIN","n":"12","f":"SFO","t":"HEL","ac":"Airbus A330-300"},{"d":"2022-06","a":"FIN","n":"1301","f":"HEL","t":"AMS","ac":"Airbus A350-900"},{"d":"2022-11","a":"IBE","n":"1653","f":"HEL","t":"BCN","ac":"Airbus A321"},{"d":"2022-11","a":"AAL","n":"839","f":"TPA","t":"DFW","ac":"Boeing 737-800"},{"d":"2022-11","a":"FIN","n":"20","f":"DFW","t":"HEL","ac":"Airbus A350-900"},{"d":"2022-12","a":"FIN","n":"15","f":"HEL","t":"JFK","ac":"Airbus A330-300"},{"d":"2022-12","a":"FIN","n":"16","f":"JFK","t":"HEL","ac":"Airbus A330-300"},{"d":"2023-07","a":"FIN","n":"366","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2024-01","a":"FIN","n":"1739","f":"HEL","t":"LIS","ac":"Airbus A321"},{"d":"2024-01","a":"FIN","n":"1740","f":"LIS","t":"HEL","ac":"Airbus A321"},{"d":"2024-03","a":"FIN","n":"1662","f":"MAD","t":"HEL","ac":"Airbus A321"},{"d":"2024-09","a":"FIN","n":"1141","f":"HEL","t":"WAW","ac":"Airbus A319"},{"d":"2024-09","a":"FIN","n":"1146","f":"WAW","t":"HEL","ac":"Embraer 190"},{"d":"2025-04","a":"CPA","n":"162","f":"SYD","t":"HKG","ac":"Boeing 777-300 ER"},{"d":"2025-04","a":"FIN","n":"100","f":"HKG","t":"HEL","ac":"Airbus A350-900"},{"d":"2025-07","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2025-07","a":"FIN","n":"1401","f":"HEL","t":"MUC","ac":"Airbus A320"},{"d":"2025-08","a":"FIN","n":"1406","f":"MUC","t":"HEL","ac":"Airbus A319"},{"d":"2025-08","a":"FIN","n":"369","f":"HEL","t":"KUO","ac":"ATR 72"},{"d":"2025-10","a":"FIN","n":"1416","f":"FRA","t":"HEL","ac":"Airbus A320"},{"d":"2025-12","a":"FIN","n":"532","f":"RVN","t":"HEL","ac":"Airbus A321"},{"d":"2025-12","a":"FIN","n":"551","f":"HEL","t":"RVN","ac":"Airbus A321"},{"d":"2025-12","a":"FIN","n":"572","f":"KTT","t":"HEL","ac":"Airbus A321"},{"d":"2025-12","a":"FIN","n":"546","f":"RVN","t":"HEL","ac":"Airbus A320"},{"d":"2026-05","a":"FIN","n":"435","f":"HEL","t":"OUL","ac":"Airbus A321"},{"d":"2026-07","a":"FIN","n":"141","f":"HEL","t":"BKK","ac":"Airbus A350-900"},{"d":"2026-07","a":"FIN","n":"142","f":"BKK","t":"HEL","ac":"Airbus A350-900"},{"d":"2026-07","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2026-08","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2026-09","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"}],"settings":{"showAmounts":false,"showFlights":true,"flNote":false,"flTitle":false,"flEyebrow":false,"flLabels":false,"showGallery":true,"order":["about","experience","gallery","portfolio","flights"]},"lastPrices":{"at":1793095855598,"p":{"XPL":{"price":0.07074,"change":-0.0325},"ETH":{"price":2298.07,"change":-0.0137},"CRO":{"price":0.05221,"change":-0.0299},"SUI":{"price":0.90126,"change":-0.0172},"BTC":{"price":79460.39,"change":-0.0113},"RENDER":{"price":1.6613,"change":-0.0273},"AVAX":{"price":8.694,"change":-0.0257},"USDT":{"price":0.99862,"change":-0.0003}}},"gallery":[{"src":"gallery/1.jpg","cap":""},{"src":"gallery/2.jpg","cap":""},{"src":"gallery/3.jpg","cap":""},{"src":"gallery/4.jpg","cap":""},{"src":"gallery/5.jpg","cap":""},{"src":"gallery/6.jpg","cap":""}]}</script>
+<script type="application/json" id="state">{"v":1,"sample":false,"profile":{"name":"Kristian","role":"Monitoimimies","status":"Heit koodii","intro":"Meikäl o piru upee octavia. osaan mä duuniiki tehdä.","about":"Just a pawn, playing along, try'na do what's right 🗣️","email":"kristian@black.com","skills":["Creative person","Just a bit autistic","Driving","Fucking around","Finding out"],"links":[],"cta":"Please don't contact me.","ctaSecret":"But if you do, email me.","carLabel":"Horsepower","carValue":"318","carUnit":"hp","car3Value":"296","galleryTitle":"I’m also a mediocre chef 🧑🏼‍🍳"},"experience":[{"from":"2024","to":"Now","role":"Field Service Technician","company":"City of Helsinki","place":"Helsinki, Finland","summary":"Laiteasentaja Helsingin kaupungilla","fromM":"9"},{"from":"2023","to":"2023","role":"Motor Vehicle Operator","company":"FInnish Defence Forces","place":"On-Site","summary":"Served in the military for a year","fromM":"1","toM":"12"},{"from":"2022","to":"2022","role":"IT Technician","company":"HUS | Infocare","place":"On-site","summary":"I worked at Infocare (now Onitio) under the HUS account in Proactive Device Replacement. My tasks included replacing old computers and peripherals with new ones, using Active Directory, cross-connects, inventory management, and reaching out to customers.","fromM":"2","toM":"12"},{"from":"2021","to":"2021","role":"Electrician","company":"E-Avenue","place":"On-Site","summary":"","fromM":"9","toM":"12"},{"from":"2019","to":"2019","role":"Intern","company":"Prisma Jumbo","place":"On-Site","summary":"Summer Job, stocked shelves, helped customers. Yadi yadi yada","fromM":"7","toM":"8"},{"from":"2018","to":"2018","role":"Intern","company":"Finnair Sky Shop","place":"On-Site","summary":"Stocked shelves for a week","fromM":"2","toM":"2"}],"holdings":[{"sym":"XPL","amount":100000,"cost":null},{"sym":"ETH","amount":0.2,"cost":null},{"sym":"CRO","amount":146535,"cost":null},{"sym":"SUI","amount":85,"cost":null},{"sym":"BTC","amount":0.00036655,"cost":null},{"sym":"RENDER","amount":10.7832,"cost":null},{"sym":"AVAX","amount":1.83,"cost":null},{"sym":"USDT","amount":22252.49,"cost":null}],"flights":[{"d":"2011-07","a":"FIN","n":"61","f":"HEL","t":"HKG","ac":"Airbus A330-300"},{"d":"2011-07","a":"FIN","n":"8862","f":"HKG","t":"HEL","ac":""},{"d":"2011-12","a":"FIN","n":"961","f":"HEL","t":"DXB","ac":"Boeing 757-200"},{"d":"2011-12","a":"UAE","n":"412","f":"DXB","t":"SYD","ac":"Airbus A380-800"},{"d":"2012-01","a":"FIN","n":"8854","f":"ICN","t":"HEL","ac":""},{"d":"2012-01","a":"KAL","n":"122","f":"SYD","t":"ICN","ac":"Boeing 747-400"},{"d":"2018-03","a":"FIN","n":"141","f":"HEL","t":"BKK","ac":"Airbus A350-900"},{"d":"2018-03","a":"FIN","n":"146","f":"BKK","t":"HEL","ac":"Airbus A350-900"},{"d":"2018-12","a":"FIN","n":"1337","f":"HEL","t":"LHR","ac":"Airbus A321"},{"d":"2018-12","a":"FIN","n":"1336","f":"LHR","t":"HEL","ac":"Airbus A321"},{"d":"2019-02","a":"FIN","n":"7","f":"HEL","t":"MIA","ac":"Airbus A330-300"},{"d":"2019-02","a":"FIN","n":"8","f":"MIA","t":"HEL","ac":"Airbus A330-300"},{"d":"2019-10","a":"FIN","n":"11","f":"HEL","t":"SFO","ac":"Airbus A330-300"},{"d":"2019-10","a":"FIN","n":"12","f":"SFO","t":"HEL","ac":"Airbus A330-300"},{"d":"2022-06","a":"FIN","n":"1301","f":"HEL","t":"AMS","ac":"Airbus A350-900"},{"d":"2022-11","a":"IBE","n":"1653","f":"HEL","t":"BCN","ac":"Airbus A321"},{"d":"2022-11","a":"AAL","n":"839","f":"TPA","t":"DFW","ac":"Boeing 737-800"},{"d":"2022-11","a":"FIN","n":"20","f":"DFW","t":"HEL","ac":"Airbus A350-900"},{"d":"2022-12","a":"FIN","n":"15","f":"HEL","t":"JFK","ac":"Airbus A330-300"},{"d":"2022-12","a":"FIN","n":"16","f":"JFK","t":"HEL","ac":"Airbus A330-300"},{"d":"2023-07","a":"FIN","n":"366","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2024-01","a":"FIN","n":"1739","f":"HEL","t":"LIS","ac":"Airbus A321"},{"d":"2024-01","a":"FIN","n":"1740","f":"LIS","t":"HEL","ac":"Airbus A321"},{"d":"2024-03","a":"FIN","n":"1662","f":"MAD","t":"HEL","ac":"Airbus A321"},{"d":"2024-09","a":"FIN","n":"1141","f":"HEL","t":"WAW","ac":"Airbus A319"},{"d":"2024-09","a":"FIN","n":"1146","f":"WAW","t":"HEL","ac":"Embraer 190"},{"d":"2025-04","a":"CPA","n":"162","f":"SYD","t":"HKG","ac":"Boeing 777-300 ER"},{"d":"2025-04","a":"FIN","n":"100","f":"HKG","t":"HEL","ac":"Airbus A350-900"},{"d":"2025-07","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2025-07","a":"FIN","n":"1401","f":"HEL","t":"MUC","ac":"Airbus A320"},{"d":"2025-08","a":"FIN","n":"1406","f":"MUC","t":"HEL","ac":"Airbus A319"},{"d":"2025-08","a":"FIN","n":"369","f":"HEL","t":"KUO","ac":"ATR 72"},{"d":"2025-10","a":"FIN","n":"1416","f":"FRA","t":"HEL","ac":"Airbus A320"},{"d":"2025-12","a":"FIN","n":"532","f":"RVN","t":"HEL","ac":"Airbus A321"},{"d":"2025-12","a":"FIN","n":"551","f":"HEL","t":"RVN","ac":"Airbus A321"},{"d":"2025-12","a":"FIN","n":"572","f":"KTT","t":"HEL","ac":"Airbus A321"},{"d":"2025-12","a":"FIN","n":"546","f":"RVN","t":"HEL","ac":"Airbus A320"},{"d":"2026-05","a":"FIN","n":"435","f":"HEL","t":"OUL","ac":"Airbus A321"},{"d":"2026-07","a":"FIN","n":"141","f":"HEL","t":"BKK","ac":"Airbus A350-900"},{"d":"2026-07","a":"FIN","n":"142","f":"BKK","t":"HEL","ac":"Airbus A350-900"},{"d":"2026-07","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2026-08","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2026-09","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"}],"settings":{"showAmounts":false,"showFlights":true,"flNote":false,"flTitle":false,"flEyebrow":false,"flLabels":false,"showGallery":true,"order":["about","experience","gallery","portfolio","flights"]},"lastPrices":{"at":1796298313523,"p":{"XPL":{"price":0.04589,"change":-0.0118},"ETH":{"price":1527.86,"change":-0.088},"CRO":{"price":0.03408,"change":-0.0989},"SUI":{"price":0.61099,"change":-0.0876},"BTC":{"price":52916.68,"change":-0.1154},"RENDER":{"price":1.2053,"change":-0.063},"AVAX":{"price":5.988,"change":-0.0764},"USDT":{"price":0.99831,"change":-0.0006}}},"gallery":[{"src":"gallery/1.jpg","cap":""},{"src":"gallery/2.jpg","cap":""},{"src":"gallery/3.jpg","cap":""},{"src":"gallery/4.jpg","cap":""},{"src":"gallery/5.jpg","cap":""},{"src":"gallery/6.jpg","cap":""}]}</script>
 <script src="vendor/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="vendor/GLTFLoader.js"></script>
@@ -458,6 +480,45 @@ function fitName(){
  h.style.fontSize="100px";hero.style.setProperty("--wd",150);
  var w=h.scrollWidth,target=h.parentElement.clientWidth;
  if(w>0)h.style.fontSize=Math.min(100*target/w*0.985,340)+"px";
+}
+/* experience rail: particle trail streaming from the current position */
+var XF=null;
+function xpFx(xl,fl,rH,pad){
+ if(!XF){var c=document.createElement("canvas");c.className="xp-fx";c.setAttribute("aria-hidden","true");xl.parentNode.insertBefore(c,xl);xl.classList.add("pfx");
+  var s=document.createElement("canvas");s.width=s.height=64;var g=s.getContext("2d"),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,"rgba(255,250,232,1)");gr.addColorStop(.18,"rgba(246,226,170,.9)");gr.addColorStop(.45,"rgba(232,193,90,.28)");gr.addColorStop(1,"rgba(232,193,90,0)");g.fillStyle=gr;g.fillRect(0,0,64,64);
+  XF={c:c,x:c.getContext("2d"),s:s,p:[],d:[],t:performance.now(),hy:null,acc:0,on:[]}}
+ var c=XF.c,dpr=Math.min(window.devicePixelRatio||1,2),W=240,M=150,H=Math.round(rH+M*2),cx=W/2;
+ c.style.left=(xl.offsetLeft+10-cx)+"px";c.style.top=(xl.offsetTop+pad+9-M)+"px";c.style.width=W+"px";c.style.height=H+"px";
+ if(c.width!==W*dpr||c.height!==Math.round(H*dpr)){c.width=W*dpr;c.height=Math.round(H*dpr)}
+ var now=performance.now(),dt=Math.min((now-XF.t)/1000,.1),tm=now/1000;XF.t=now;
+ var fy=fl*rH,P=XF.p;
+ /* dim specks along the part of the line not reached yet */
+ var nd=Math.max(12,Math.round(rH/9));while(XF.d.length<nd)XF.d.push({y:Math.random()*rH,o:(Math.random()-.5)*2.4,r:.4+Math.random()*.8,ph:Math.random()*6.283});XF.d.length=nd;
+ /* emitter: steady stream, plus extra while the head is moving */
+ var moving=XF.hy==null?0:Math.abs(fy-XF.hy)/Math.max(dt,.001);XF.hy=fy;
+ if(fl>0){XF.acc+=dt*(fl<1?70:22)+Math.min(moving*.35,160)*dt;
+  while(XF.acc>=1&&P.length<420){XF.acc-=1;var a=Math.random()*6.283,sp=Math.random();
+   P.push({x:(Math.random()-.5)*3,y:fy+(Math.random()-.5)*4,vx:Math.cos(a)*(4+sp*10),vy:-(25+Math.random()*75),age:0,life:1.8+Math.random()*2.6,r:.5+Math.pow(Math.random(),2)*1.5,ph:Math.random()*6.283})}
+  if(XF.acc>1)XF.acc=1}
+ /* job dots: burst of sparks when the head reaches one, soft halo while lit */
+ var dots=[];for(var j=0;j<xl.children.length;j++){var ch=xl.children[j];if(ch.classList.contains("xp-row"))dots.push(ch.offsetTop)}
+ if(xl.children.length)dots.push(rH);
+ for(j=0;j<dots.length;j++){var lit=dots[j]<=fy+.5;if(lit&&XF.on[j]===false&&dt<.09){for(var b=0;b<46&&P.length<520;b++){var ba=Math.random()*6.283,bs=30+Math.random()*95;P.push({x:Math.cos(ba)*3,y:dots[j]+Math.sin(ba)*3,vx:Math.cos(ba)*bs,vy:Math.sin(ba)*bs*.8,age:0,life:.7+Math.random()*1.1,r:.5+Math.random()*1.3,ph:Math.random()*6.283})}}XF.on[j]=lit}
+ XF.on.length=dots.length;
+ var x=XF.x,S=XF.s;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);x.globalCompositeOperation="lighter";
+ /* faint guide line: glows near the head, fades out up the trail */
+ x.globalAlpha=1;var tl=Math.min(fy,320),lg=x.createLinearGradient(0,M+fy-tl,0,M+fy);lg.addColorStop(0,"rgba(243,221,160,0.06)");lg.addColorStop(1,"rgba(243,221,160,.7)");x.fillStyle="rgba(243,221,160,.06)";x.fillRect(cx-.5,M,1,Math.max(fy-tl,0));x.fillStyle=lg;x.fillRect(cx-.5,M+fy-tl,1,tl);
+ x.fillStyle="rgba(237,232,220,.05)";x.fillRect(cx-.5,M+fy,1,rH-fy);
+ for(var i=0;i<XF.d.length;i++){var d=XF.d[i];if(d.y<fy)continue;x.globalAlpha=.1+.06*Math.sin(tm*1.5+d.ph);var z=d.r*3;x.drawImage(S,cx+d.o-z,M+d.y-z,z*2,z*2)}
+x.globalCompositeOperation="lighter";for(j=0;j<dots.length;j++){if(!XF.on[j])continue;var hp=1+.15*Math.sin(tm*2.2+j*1.7),hs=26*hp;x.globalAlpha=.35;x.drawImage(S,cx-hs,M+dots[j]-hs,hs*2,hs*2)}
+ /* trail particles: drift up and outwards, slow down, shrink and fade */
+ var dr=Math.pow(.35,dt);
+ for(i=P.length-1;i>=0;i--){var q=P[i];q.age+=dt;if(q.age>=q.life||q.y<-M){P.splice(i,1);continue}
+  q.vx*=dr;q.vy*=Math.pow(.78,dt);q.x+=q.vx*dt+Math.sin(tm*3+q.ph)*.08;q.y+=q.vy*dt;
+  var t=q.age/q.life,f=1-t,sz=q.r*(2.2+5*f);x.globalAlpha=Math.min(1,f*f*1.1)*(.75+.25*Math.sin(tm*9+q.ph));x.drawImage(S,cx+q.x-sz,M+q.y-sz,sz*2,sz*2)}
+ /* the head */
+ if(fl>0){var hy=M+fy,pu=1+.12*Math.sin(tm*4),hb=fl<1?1:.6;x.globalAlpha=.95*hb;x.drawImage(S,cx-12*pu,hy-12*pu,24*pu,24*pu);x.globalAlpha=.4*hb;x.drawImage(S,cx-32*pu,hy-32*pu,64*pu,64*pu)}
+ x.globalAlpha=1;x.globalCompositeOperation="source-over";
 }
 function renderXP(){
  var xs=state.experience||[];
@@ -607,7 +668,8 @@ function renderEditor(){
   h+='<div class="drop" id="flDrop"><label class="ghost" for="f-flcsv">Choose Flighty export (.csv)</label><input type="file" id="f-flcsv" accept=".csv,text/csv" hidden><span class="hint" id="flUpMsg">Or drop the file here.</span></div>';
   h+='<label class="check" for="f-showfl"><input type="checkbox" id="f-showfl" data-path="settings.showFlights" data-type="bool"'+(d.settings.showFlights!==false?" checked":"")+'><span>Show the flight map on the page.</span></label>';
   h+='<p class="hint" style="margin-top:8px">Show in the flight section:</p>';
-  [["flEyebrow","Label line (Flight log · number of flights)"],["flTitle","Heading (Miles in the air)"],["flNote","Description text"],["flLabels","Airport codes on the map"],["flStats","Stats row (flights, distance, airports…)"],["flLists","Route lists (most flown, latest, all flights)"]].forEach(function(o){var v=d.settings[o[0]];v=v==null?FL_DEF[o[0]]:v!==false;h+='<label class="check" for="f-'+o[0]+'"><input type="checkbox" id="f-'+o[0]+'" data-path="settings.'+o[0]+'" data-type="bool"'+(v?" checked":"")+'><span>'+o[1]+'</span></label>'});
+  [["flEyebrow","Label line (Flight log · number of flights)"],["flTitle","Heading (Miles in the air)"],["flNote","Description text"],["flLabels","Airport codes on the map"],["flStats","Stats row (flights, distance, airports…)"],["flLists","Route lists (most flown, latest, all flights)"],["flTotal","Total distance flown (big number above the map)"],["flDates","Years and months of the flights"]].forEach(function(o){var v=d.settings[o[0]];v=v==null?FL_DEF[o[0]]:v!==false;h+='<label class="check" for="f-'+o[0]+'"><input type="checkbox" id="f-'+o[0]+'" data-path="settings.'+o[0]+'" data-type="bool"'+(v?" checked":"")+'><span>'+o[1]+'</span></label>'});
+  h+='<label class="fld" for="f-flunit"><span>Distance unit</span><select id="f-flunit" data-path="settings.flUnit"><option value="km">Kilometres (km)</option><option value="mi"'+(d.settings.flUnit==="mi"?" selected":"")+'>Miles (mi)</option></select></label>';
  }
  if(tab==="gallery"){h="";var G=d.gallery=d.gallery||[];
   h+=field("Heading","profile.galleryTitle",d.profile.galleryTitle==null?"Through the glass":d.profile.galleryTitle,{ph:"leave empty to hide"});
@@ -778,25 +840,35 @@ function flPlace(n){var ap=FL.ap[n];return ap?ap[2]+", "+(FL.countries[ap[3]]||a
 function flTip(h,mx,my){var t=$("#flTip");if(!h){t.hidden=true;return}
  if(h.type==="ap"){var a=h.a;t.innerHTML="<b>"+esc(a.c)+"</b><span>"+esc(flPlace(a.c))+"</span><span>"+a.n+(a.n===1?" flight":" flights")+"</span>"}
  else{var r=h.r,al=Object.keys(r.al).join(", "),yr=r.first.slice(0,4)===r.last.slice(0,4)?r.first.slice(0,4):r.first.slice(0,4)+"–"+r.last.slice(0,4);
-  t.innerHTML="<b>"+esc(r.a)+" ↔ "+esc(r.b)+"</b><span>"+esc(flPlace(r.a).split(",")[0])+" – "+esc(flPlace(r.b).split(",")[0])+"</span><span>"+r.n+(r.n===1?" flight":" flights")+" · "+Math.round(r.km).toLocaleString("en-US")+" km · "+yr+"</span><span>"+esc(al)+"</span>"}
+  t.innerHTML="<b>"+esc(r.a)+" ↔ "+esc(r.b)+"</b><span>"+esc(flPlace(r.a).split(",")[0])+" – "+esc(flPlace(r.b).split(",")[0])+"</span><span>"+r.n+(r.n===1?" flight":" flights")+" · "+flD(r.km)+(flOpt("flDates")?" · "+yr:"")+"</span><span>"+esc(al)+"</span>"}
  t.hidden=false;var x=Math.max(90,Math.min(FL.w-90,mx)),y=my<90?my+100:my;t.style.left=x+"px";t.style.top=y+"px"}
 function flOpt(k){var v=state.settings[k];return v==null?FL_DEF[k]:v!==false}
-var FL_DEF={flEyebrow:true,flTitle:true,flNote:true,flLabels:true,flStats:false,flLists:false};
+var FL_DEF={flEyebrow:true,flTitle:true,flNote:true,flLabels:true,flStats:false,flLists:false,flDates:false,flTotal:true};
+function flMi(){return state.settings.flUnit==="mi"}
+function flD(km){return Math.round(flMi()?km*0.621371:km).toLocaleString("en-US")+(flMi()?" mi":" km")}
+function flTotal(S){var el=$("#flTotal"),on=flOpt("flTotal")&&S.n>0;el.hidden=!on;if(!on)return;
+ var v=Math.round(flMi()?S.km*0.621371:S.km),u=flMi()?"miles":"km";el.querySelector(".u").textContent=u+" in the air";el.querySelector("small").textContent="≈ "+(S.km/40075).toFixed(1)+"× around the Earth";
+ var b=el.querySelector("b");if(el._v===v+u)return;el._v=v+u;
+ var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var run=function(){var t0=performance.now(),D=rm?0:1800;(function st(now){var k=D?Math.min(Math.max(now-t0,0)/D,1):1,e=1-Math.pow(1-k,4);b.textContent=Math.round(v*e).toLocaleString("en-US");if(k<1)requestAnimationFrame(st)})(t0)};
+ if(el._io)el._io.disconnect();if(!("IntersectionObserver" in window)){run();return}b.textContent="0";
+ el._io=new IntersectionObserver(function(es){if(es[0].isIntersecting){el._io.disconnect();run()}},{threshold:.4});el._io.observe(el)}
 function flRenderText(){
  var S=FL.stats,show=state.settings.showFlights!==false,sec=$("#flights");sec.hidden=!show;if(!show)return;
  var hd=sec.querySelector(".sec-head"),vis=function(el,on){if(el)el.style.display=on?"":"none"};
  vis(hd.querySelector(".eyebrow"),flOpt("flEyebrow"));vis(hd.querySelector(".sec-title"),flOpt("flTitle"));vis(hd.querySelector(".sec-note"),flOpt("flNote"));
  vis(hd,flOpt("flEyebrow")||flOpt("flTitle")||flOpt("flNote"));vis($("#flStats"),flOpt("flStats"));vis($("#flLists"),flOpt("flLists")||!S.n);
- $("#flMeta").textContent=S.n?"· "+S.n+" flights since "+(FL.fs[0].d||"").slice(0,4):"";
+ $("#flMeta").textContent=S.n?"· "+S.n+" flights"+(flOpt("flDates")?" since "+(FL.fs[0].d||"").slice(0,4):""):"";
+ flTotal(S);
  if(!S.n){$("#flStats").innerHTML="";$("#flLists").innerHTML='<p class="fl-empty">No flights yet. Open Edit → Flights to upload your Flighty export.</p>';return}
  var laps=S.km/40075,L=S.longest;
- $("#flStats").innerHTML=[["Flights",S.n,""],["Distance",Math.round(S.km).toLocaleString("en-US")+" km","≈ "+laps.toFixed(1)+"× around the Earth"],["Airports",S.ap,""],["Countries",S.co,""],["Airlines",S.al,""],["Longest flight",Math.round(L.km).toLocaleString("en-US")+" km",L.f.f+" → "+L.f.t]].map(function(x){return'<div class="fl-stat"><span>'+x[0]+"</span><b>"+x[1]+"</b>"+(x[2]?"<small>"+esc(x[2])+"</small>":"")+"</div>"}).join("");
+ $("#flStats").innerHTML=[["Flights",S.n,""],["Distance",flD(S.km),"≈ "+laps.toFixed(1)+"× around the Earth"],["Airports",S.ap,""],["Countries",S.co,""],["Airlines",S.al,""],["Longest flight",flD(L.km),L.f.f+" → "+L.f.t]].map(function(x){return'<div class="fl-stat"><span>'+x[0]+"</span><b>"+x[1]+"</b>"+(x[2]?"<small>"+esc(x[2])+"</small>":"")+"</div>"}).join("");
  var top=FL.routes.slice().sort(function(a,b){return b.n-a.n||b.km-a.km}).slice(0,5);
  var rec=FL.fs.slice().reverse().slice(0,5);
- var row=function(f){return"<tr><td>"+esc(flMonth(f.d))+"</td><td>"+esc(f.f)+" → "+esc(f.t)+"</td><td>"+esc(flAirline(f.a))+" "+esc(f.n)+"</td><td>"+esc(f.ac||"")+"</td><td>"+Math.round(flDist(FL.ap[f.f],FL.ap[f.t])).toLocaleString("en-US")+" km</td></tr>"};
- $("#flLists").innerHTML='<div><h3>Most flown routes</h3><ol class="fl-list">'+top.map(function(r){return'<li><span class="rt">'+esc(r.a)+"<i>↔</i>"+esc(r.b)+'</span><span class="ct">'+r.n+"×</span><span class=\"meta\">"+esc(flPlace(r.a).split(",")[0])+" – "+esc(flPlace(r.b).split(",")[0])+" · "+Math.round(r.km).toLocaleString("en-US")+" km</span></li>"}).join("")+"</ol></div>"+
-  '<div><h3>Latest flights</h3><ol class="fl-list">'+rec.map(function(f){return'<li><span class="rt">'+esc(f.f)+"<i>→</i>"+esc(f.t)+'</span><span class="ct">'+esc(flMonth(f.d))+'</span><span class="meta">'+esc(flAirline(f.a))+" "+esc(f.n)+(f.ac?" · "+esc(f.ac):"")+"</span></li>"}).join("")+"</ol>"+
-  '<details class="fl-all"><summary>All '+S.n+' flights</summary><div class="fl-tbl-wrap"><table class="fl-tbl"><thead><tr><th>Month</th><th>Route</th><th>Flight</th><th>Aircraft</th><th>Distance</th></tr></thead><tbody>'+FL.fs.slice().reverse().map(row).join("")+"</tbody></table></div></details></div>";
+ var dts=flOpt("flDates"),row=function(f){return"<tr>"+(dts?"<td>"+esc(flMonth(f.d))+"</td>":"")+"<td>"+esc(f.f)+" → "+esc(f.t)+"</td><td>"+esc(flAirline(f.a))+" "+esc(f.n)+"</td><td>"+esc(f.ac||"")+"</td><td>"+flD(flDist(FL.ap[f.f],FL.ap[f.t]))+"</td></tr>"};
+ $("#flLists").innerHTML='<div><h3>Most flown routes</h3><ol class="fl-list">'+top.map(function(r){return'<li><span class="rt">'+esc(r.a)+"<i>↔</i>"+esc(r.b)+'</span><span class="ct">'+r.n+"×</span><span class=\"meta\">"+esc(flPlace(r.a).split(",")[0])+" – "+esc(flPlace(r.b).split(",")[0])+" · "+flD(r.km)+"</span></li>"}).join("")+"</ol></div>"+
+  '<div><h3>Latest flights</h3><ol class="fl-list">'+rec.map(function(f){return'<li><span class="rt">'+esc(f.f)+"<i>→</i>"+esc(f.t)+'</span><span class="ct">'+(dts?esc(flMonth(f.d)):"")+'</span><span class="meta">'+esc(flAirline(f.a))+" "+esc(f.n)+(f.ac?" · "+esc(f.ac):"")+"</span></li>"}).join("")+"</ol>"+
+  '<details class="fl-all"><summary>All '+S.n+' flights</summary><div class="fl-tbl-wrap"><table class="fl-tbl"><thead><tr>'+(dts?"<th>Month</th>":"")+'<th>Route</th><th>Flight</th><th>Aircraft</th><th>Distance</th></tr></thead><tbody>'+FL.fs.slice().reverse().map(row).join("")+"</tbody></table></div></details></div>";
 }
 function renderFlights(){
  if(!FL.loaded)return;
@@ -909,7 +981,7 @@ function chipPaint(mat){mat.extensions={derivatives:true};mat.onBeforeCompile=fu
  var st=$("#carStatus");function carMsg(t){if(st){st.textContent=t;st.hidden=!t}}
  if(!T.GLTFLoader){carMsg("3D car couldn't load: the 3D loader script didn't load.")}
  else{carMsg("Loading 3D car…");
-  new T.GLTFLoader().load("car.glb",function(g){var car=g.scene,paint=null;car.traverse(function(o){var m=o.material;if(m&&m.name==="car_paint"){paint=m;addPeel(m);m.color.setRGB(.004,.004,.005);m.metalness=.25;m.roughness=.22;m.envMapIntensity=.8}if(m&&m.name==="silver0"){m.color.setRGB(.008,.008,.009);m.metalness=.5;m.roughness=.25;m.envMapIntensity=1;if("clearcoat" in m){m.clearcoat=1;m.clearcoatRoughness=.08}}});gl.peelRoot=car;gl.peelU=PEEL.uRootInv;addSpoiler(car,paint);octaUpgrade(car,paint,T);var b=new T.Box3().setFromObject(car),sz=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3()),s=3.6/Math.max(sz.x,sz.z);
+  new T.GLTFLoader().load("car.glb",function(g){var car=g.scene,paint=null;car.traverse(function(o){var m=o.material;if(m&&m.name==="car_paint"){paint=m;addPeel(m);m.color.setRGB(.004,.004,.005);m.metalness=.25;m.roughness=.22;m.envMapIntensity=.8}if(o.isMesh&&/^m(25|26|28|29|32|33|34|35)_body$/.test(o.name)&&!o.userData.wide){o.userData.wide=1;var gg=o.geometry;gg.computeBoundingBox();var cz=(gg.boundingBox.min.z+gg.boundingBox.max.z)/2;gg.translate(0,0,-cz);gg.scale(1,1,1.062);gg.translate(0,0,cz);gg.computeBoundingBox();gg.computeBoundingSphere()}if(o.isMesh&&/^m(24|27|30)_body$/.test(o.name)){o.material=new T.MeshPhysicalMaterial({name:"caliper",color:new T.Color(.03,.42,.09),metalness:.15,roughness:.32,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:1.1});m=null}if(m&&m.name==="silver0"){m.color.setRGB(.008,.008,.009);m.metalness=.5;m.roughness=.25;m.envMapIntensity=1;if("clearcoat" in m){m.clearcoat=1;m.clearcoatRoughness=.08}}});gl.peelRoot=car;gl.peelU=PEEL.uRootInv;addSpoiler(car,paint);octaUpgrade(car,paint,T);var b=new T.Box3().setFromObject(car),sz=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3()),s=3.6/Math.max(sz.x,sz.z);
     car.position.sub(c);var hold=new T.Group();hold.add(car);hold.scale.setScalar(s);hold.position.y=sz.y*s/2;grp.add(hold);grp.visible=true;gl.car=hold;gl.carTop=sz.y*s;carMsg("")},undefined,
    function(e){carMsg("3D car couldn't load: "+((e&&e.message)||"the model couldn't be read")+".")})}
  function size(){var w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
@@ -917,7 +989,7 @@ function chipPaint(mat){mat.extensions={derivatives:true};mat.onBeforeCompile=fu
 }
 var last=performance.now(),lastY=0,vel=0,cx=-99,cy=-99,px=-99,py=-99,cursor=$("#cursor");
 var useCursor=!reduce&&matchMedia("(pointer:fine)").matches;
-if(useCursor){cursor.hidden=false;document.addEventListener("pointerover",function(e){cursor.classList.toggle("big",!!(e.target.closest&&e.target.closest("a,button,input,textarea,label,.big-cta")))})}
+if(useCursor){cursor.hidden=false;document.addEventListener("pointerover",function(e){var cl=e.target.closest?e.target:null;cursor.classList.toggle("gone",!!(cl&&cl.closest("#ctaWrap")));cursor.classList.toggle("big",!!(cl&&cl.closest("a,button,input,textarea,label")))})}
 addEventListener("pointermove",function(e){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;px=e.clientX;py=e.clientY});
 var HN={key:"",g:-1};
 function hnGlass(y,vh){var h=$("#heroName"),gl=$("#hnGlass");if(!h||!gl)return;
@@ -957,7 +1029,7 @@ function frame(now){
  var st=$("#statement"),rc=st.getBoundingClientRect();
  if(rc.top<vh&&rc.bottom>0){var pr=clamp((vh*.85-rc.top)/(rc.height+vh*.35),0,1),ws=st.children,n=Math.round(pr*ws.length);for(var i=0;i<ws.length;i++)ws[i].classList.toggle("lit",i<n)}
  var xl=$("#xpList"),xb=xl.getBoundingClientRect();
- if(xb.top<vh&&xb.bottom>-40){var mark=vh*.6,pad=xl.children[0]?parseFloat(getComputedStyle(xl.children[0]).paddingTop)||0:0,rTop=xb.top+pad+9,rH=Math.max(xb.bottom-rTop,1),fl=clamp((mark-rTop)/rH,0,1);xl.style.setProperty("--fill",(fl*100).toFixed(2)+"%");xl.classList.toggle("done",fl>=1);for(var j=0;j<xl.children.length;j++){var ry=xl.children[j].getBoundingClientRect().top+pad+9;xl.children[j].classList.toggle("on",ry<=mark)}}
+ if(xb.top<vh&&xb.bottom>-40){var mark=vh*.6,pad=xl.children[0]?parseFloat(getComputedStyle(xl.children[0]).paddingTop)||0:0,rTop=xb.top+pad+9,rH=Math.max(xb.bottom-rTop,1),fl=clamp((mark-rTop)/rH,0,1);xl.style.setProperty("--fill",(fl*100).toFixed(2)+"%");xl.classList.toggle("done",fl>=1);xpFx(xl,fl,rH,pad);for(var j=0;j<xl.children.length;j++){var ry=xl.children[j].getBoundingClientRect().top+pad+9;xl.children[j].classList.toggle("on",ry<=mark)}}
  if(useCursor){cx+=(px-cx)*.22;cy+=(py-cy)*.22;cursor.style.transform="translate3d("+cx+"px,"+cy+"px,0)"}
  if(gl&&!document.hidden){
   var sp=y/vh;if(!reduce)gl.t+=dt;
@@ -997,15 +1069,35 @@ function lgPar(){if(reduce)return;var sec=$("#gallery");if(!sec||sec.hidden)retu
   im.style.setProperty("--px",(-nx*r.width*.13).toFixed(1)+"px");im.style.setProperty("--py",(-ny*r.height*.13).toFixed(1)+"px")}}
 var lgPR=0;function lgParQ(){if(lgPR)return;lgPR=requestAnimationFrame(function(){lgPR=0;lgPar()})}
 function lgMax(tr){return Math.max(0,tr.scrollWidth-tr.clientWidth)}
-function lgRubber(o){var a=Math.abs(o);return (o<0?1:-1)*Math.min(90,a*.45/(1+a/400))}
-function lgSetRub(tr,o){LG.rub=o?lgRubber(o):0;tr.style.transform=LG.rub?"translate3d("+LG.rub.toFixed(1)+"px,0,0)":""}
-function lgRelease(tr){var from=LG.rub;LG.rub=0;tr.style.transform="";if(!from||reduce||!tr.animate)return;
+function lgRubber(o){var a=Math.abs(o);return (o<0?1:-1)*Math.min(170,a*.5/(1+a/500))}
+function lgThr(){return Math.min(85,innerWidth*.2)}
+function lgSq(tr,o){var s=lgSlides()[LG.i];if(!s)return;var k=Math.min(Math.abs(o)/170,1);
+ if(k>0){tr.classList.add("rubbing");s.style.setProperty("--sqx",(1-.2*k).toFixed(4));s.style.setProperty("--sqy",(1+.05*k).toFixed(4));s.style.transformOrigin=(o<0?"0%":"100%")+" 50%"}
+ else{tr.classList.remove("rubbing");s.style.removeProperty("--sqx");s.style.removeProperty("--sqy")}}
+function lgUnsq(tr){var s=lgSlides()[LG.i];if(!s)return;var x=parseFloat(s.style.getPropertyValue("--sqx"))||1,y=parseFloat(s.style.getPropertyValue("--sqy"))||1,org=s.style.transformOrigin||"50% 50%";lgSq(tr,0);
+ if(x===1||reduce||!s.animate)return;var d=1-x;
+ s.animate([{transform:"scale("+x+","+y+")",transformOrigin:org},{transform:"scale("+(1+d*.35).toFixed(4)+","+(1-d*.08).toFixed(4)+")",transformOrigin:org,offset:.42},{transform:"scale("+(1-d*.1).toFixed(4)+","+(1+d*.03).toFixed(4)+")",transformOrigin:org,offset:.72},{transform:"scale(1,1)",transformOrigin:org}],{duration:720,easing:"cubic-bezier(.2,.7,.1,1)"})}
+function lgSetRub(tr,o){LG.rub=o?lgRubber(o):0;tr.style.transform=LG.rub?"translate3d("+LG.rub.toFixed(1)+"px,0,0)":"";lgSq(tr,LG.rub)}
+function lgRelease(tr){var from=LG.rub;LG.rub=0;tr.style.transform="";lgUnsq(tr);var wrap=LG.n>1&&Math.abs(from)>=lgThr();
+ if(wrap){lgWrap(tr,from<0?1:-1,from);return true}
+ if(!from||reduce||!tr.animate)return;
  tr.animate([{transform:"translate3d("+from+"px,0,0)"},{transform:"translate3d("+(-from*.18).toFixed(1)+"px,0,0)",offset:.55},{transform:"translate3d("+(from*.05).toFixed(1)+"px,0,0)",offset:.8},{transform:"translate3d(0,0,0)"}],{duration:620,easing:"cubic-bezier(.2,.7,.1,1)"})}
-function lgBounce(tr,dir){var now=Date.now();if(reduce||!tr.animate||now-(LG.bt||0)<700)return;LG.bt=now;var d=-dir*42;
+function lgWrap(tr,dir,from){LG.idle=Date.now();lgGo(dir>0?0:LG.n-1);if(reduce||!tr.animate)return;var f=from||-dir*60;
+ tr.animate([{transform:"translate3d("+f+"px,0,0)"},{transform:"translate3d("+(-f*.22).toFixed(1)+"px,0,0)",offset:.45},{transform:"translate3d("+(f*.06).toFixed(1)+"px,0,0)",offset:.75},{transform:"translate3d(0,0,0)"}],{duration:900,easing:"cubic-bezier(.2,.7,.1,1)"})}
+function lgBounce(tr,dir){var now=Date.now();if(reduce||!tr.animate||now-(LG.bt||0)<700)return;LG.bt=now;var d=-dir*42,s=lgSlides()[LG.i];
+ if(s&&s.animate){var org=(dir>0?"0%":"100%")+" 50%";s.animate([{transform:"scale(1,1)",transformOrigin:org},{transform:"scale(.9,1.025)",transformOrigin:org,offset:.28},{transform:"scale(1.03,.993)",transformOrigin:org,offset:.62},{transform:"scale(1,1)",transformOrigin:org}],{duration:680,easing:"ease-out"})}
  tr.animate([{transform:"translate3d(0,0,0)"},{transform:"translate3d("+d+"px,0,0)",offset:.28},{transform:"translate3d("+(-d*.2).toFixed(1)+"px,0,0)",offset:.62},{transform:"translate3d("+(d*.06).toFixed(1)+"px,0,0)",offset:.84},{transform:"translate3d(0,0,0)"}],{duration:680,easing:"ease-out"})}
 function lgInit(){LG.init=true;var tr=$("#lgTrack"),raf=0;
- tr.addEventListener("wheel",function(e){if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.stopPropagation();var m=lgMax(tr);
-  if(e.deltaX<-2&&tr.scrollLeft<=1)lgBounce(tr,-1);else if(e.deltaX>2&&tr.scrollLeft>=m-1)lgBounce(tr,1)},{passive:true});
+ tr.addEventListener("wheel",function(e){if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)&&!LG.wraw)return;e.stopPropagation();
+  /* trackpad: rubber-band past the ends ourselves (no native bounce, no fighting animations) */
+  var now=Date.now(),m=lgMax(tr),dx=e.deltaX*(e.deltaMode===1?16:1),raw=LG.wraw||0;
+  if(now-(LG.wt||0)>160)LG.wEdge=tr.scrollLeft<=1||tr.scrollLeft>=m-1;LG.wt=now;
+  if(raw){e.preventDefault();var nr=raw+dx;raw=(raw>0&&nr<=0)||(raw<0&&nr>=0)?0:nr}
+  else if((dx>0&&tr.scrollLeft>=m-1)||(dx<0&&tr.scrollLeft<=1)){e.preventDefault();raw=dx}
+  else return;
+  if(!LG.wEdge)raw=Math.max(-140,Math.min(140,raw));
+  LG.wraw=raw;lgSetRub(tr,raw);
+  clearTimeout(LG.wto);LG.wto=setTimeout(function(){LG.wraw=0;if(LG.rub)lgRelease(tr);else lgSq(tr,0)},140)},{passive:false});
  var tch=null,ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  if(!ios){tr.addEventListener("touchstart",function(e){var t=e.touches[0];tch={x:t.clientX,y:t.clientY,l:tr.scrollLeft,h:null}},{passive:true});
   tr.addEventListener("touchmove",function(e){if(!tch)return;var t=e.touches[0],dx=t.clientX-tch.x,dy=t.clientY-tch.y;if(tch.h===null&&(Math.abs(dx)>6||Math.abs(dy)>6))tch.h=Math.abs(dx)>Math.abs(dy);if(!tch.h)return;
@@ -1019,8 +1111,10 @@ function lgInit(){LG.init=true;var tr=$("#lgTrack"),raf=0;
  tr.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();LG.idle=Date.now();lgGo(LG.i+1)}else if(e.key==="ArrowLeft"){e.preventDefault();LG.idle=Date.now();lgGo(LG.i-1)}});
  var dn=null;tr.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"||e.button!==0)return;dn={x:e.clientX,l:tr.scrollLeft,m:false};LG.idle=Date.now()});
  addEventListener("pointermove",function(e){if(!dn)return;var dx=e.clientX-dn.x;if(!dn.m&&Math.abs(dx)>4){dn.m=true;tr.classList.add("drag")}if(dn.m){var m=lgMax(tr),want=dn.l-dx;if(want<0){tr.scrollLeft=0;lgSetRub(tr,want)}else if(want>m){tr.scrollLeft=m;lgSetRub(tr,want-m)}else{tr.scrollLeft=want;if(LG.rub)lgSetRub(tr,0)}}});
- addEventListener("pointerup",function(){if(!dn)return;var moved=dn.m;dn=null;tr.classList.remove("drag");if(LG.rub)lgRelease(tr);if(moved)lgGo(lgNearest())});
- tr.addEventListener("touchstart",function(){LG.idle=Date.now()},{passive:true});tr.addEventListener("mouseenter",function(){LG.hover=true});tr.addEventListener("mouseleave",function(){LG.hover=false});
+ addEventListener("pointerup",function(){if(!dn)return;var moved=dn.m;dn=null;tr.classList.remove("drag");var w=LG.rub?lgRelease(tr):false;if(moved&&!w)lgGo(lgNearest())});
+ tr.addEventListener("touchstart",function(){LG.idle=Date.now()},{passive:true});
+ if(ios)tr.addEventListener("touchend",function(){var m=lgMax(tr);if(LG.n>1&&tr.scrollLeft>m+80)lgWrap(tr,1,-50);else if(LG.n>1&&tr.scrollLeft<-80)lgWrap(tr,-1,50)},{passive:true});
+ if(ios)tr.addEventListener("scroll",function(){var m=lgMax(tr),ov=tr.scrollLeft>m?tr.scrollLeft-m:(tr.scrollLeft<0?tr.scrollLeft:0);lgSq(tr,-ov*1.8)},{passive:true});tr.addEventListener("mouseenter",function(){LG.hover=true});tr.addEventListener("mouseleave",function(){LG.hover=false});
  if("IntersectionObserver" in window)new IntersectionObserver(function(es){LG.inView=es[0].isIntersecting},{threshold:.4}).observe($("#lg"));
  addEventListener("resize",function(){lgGo(LG.i,true)});
  setInterval(function(){if(reduce||!LG.inView||LG.hover||document.hidden||LG.n<2||Date.now()-LG.idle<9000)return;lgGo(LG.i+1)},5200);
