@@ -6,6 +6,8 @@
 <title>Kristian's Portfolio</title>
 <link rel="icon" href="favicon.png" id="fav-icon">
 <link rel="apple-touch-icon" href="favicon.png" id="fav-apple-touch-icon">
+<link rel="icon" href="favicon.png" id="fav-icon">
+<link rel="apple-touch-icon" href="favicon.png" id="fav-apple-touch-icon">
 <meta name="description" content="Portfolio, work experience, flight log and live crypto holdings.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style id="css">
@@ -28,22 +30,50 @@ a{color:inherit}
 main,footer{position:relative;z-index:2;max-width:1400px;margin-inline:auto}
 
 /* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 18px) var(--gut) 18px;background:linear-gradient(var(--ink),rgba(0,0,0,0));}
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 18px) var(--gut) 18px;}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(var(--ink),rgba(0,0,0,0));transition:opacity .5s}
+.nav.morphing::before{opacity:0}
+.hn-wrap{position:relative;transform-origin:0 0;will-change:transform;min-width:0;width:100%}
+#hero{grid-template-columns:minmax(0,1fr);box-sizing:border-box;min-height:100vh;min-height:100svh}
+.mark{transition:padding .7s var(--ease),opacity .35s}
+.mark,.mark *{transition:color .35s var(--ease)}
+.mark.mk-drive{transition:none;padding:8px var(--bp,0px);color:rgba(239,235,226,var(--bt,1))}
+.mark.mk-drive::before{transition:none;opacity:var(--bo,0);transform:scale(var(--bsx,1),var(--bsy,1));transform-origin:50% 30%}
+.mark.mk-drive::after{transition:none;opacity:var(--bo,0)}
+.mark.mk-drive.dent::before,.mark.mk-drive.dent::after{-webkit-mask:radial-gradient(var(--dw,20px) var(--dd,0px) at 50% 100%,transparent 96%,#000 100%);mask:radial-gradient(var(--dw,20px) var(--dd,0px) at 50% 100%,transparent 96%,#000 100%)}
+.mark.mk-drive.dent::after{background:radial-gradient(calc(var(--dw,20px) + 2px) calc(var(--dd,0px) + 2px) at 50% 100%,transparent 92%,rgba(255,255,255,.6) 96%,rgba(255,255,255,.18) 99%,transparent 100%),radial-gradient(120% 90% at 18% -30%,rgba(255,255,255,.42),transparent 55%),radial-gradient(80% 70% at 100% 130%,rgba(232,193,90,.2),transparent 60%)}
+.mark.mk-drive .mk-rest{transition:none;max-width:var(--bw,0px);opacity:var(--br,0);color:var(--frost)}
+.mark.mk-drive>span{transition:none;opacity:var(--bt,1)}
+.mark.glassy.tense{transition:none;padding:8px var(--pr,18px) 8px var(--pl,18px);margin-bottom:calc(-8px - var(--gr,0px));font-size:var(--fz,1.25rem);letter-spacing:-.035em;text-transform:uppercase;border-radius:var(--rad,999px)}
+.mark.glassy.tense>span{opacity:var(--dot,1)}
+.mark.glassy.tense::before{transition:none;transform:none}
+
+.mark.gulp{animation:mkGulp .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes mkGulp{0%{transform:none}25%{transform:scale(1.16,.84)}55%{transform:scale(.94,1.07)}80%{transform:scale(1.02,.98)}100%{transform:none}}
 .mark{font-family:var(--f-d);font-weight:800;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none;font-variation-settings:"wdth" 120}
 .mark span{color:var(--au1)}
-.mark{position:relative;isolation:isolate;display:inline-flex;align-items:baseline;padding:8px 0;margin-block:-8px;border-radius:999px;transition:padding .7s var(--ease)}
-.mark::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transform:scale(.7);transition:opacity .5s var(--ease),transform .7s var(--ease);background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 45%,rgba(255,255,255,.1));-webkit-backdrop-filter:blur(14px) saturate(180%) brightness(1.1);backdrop-filter:blur(14px) saturate(180%) brightness(1.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.2),inset -1px 0 0 rgba(255,255,255,.1),0 8px 28px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14)}
-.mark::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s var(--ease);background:radial-gradient(120% 90% at 18% -30%,rgba(255,255,255,.42),transparent 55%),radial-gradient(80% 70% at 100% 130%,rgba(232,193,90,.2),transparent 60%)}
+.mark{position:relative;isolation:isolate;display:inline-flex;align-items:baseline;justify-content:center;padding:8px 12px;margin-block:-8px;border-radius:999px;transition:padding .7s var(--ease)}
+.mark::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:1;transform:none;transition:opacity .5s var(--ease),transform .7s var(--ease);background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 45%,rgba(255,255,255,.1));-webkit-backdrop-filter:blur(14px) saturate(180%) brightness(1.1);backdrop-filter:blur(14px) saturate(180%) brightness(1.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.2),inset -1px 0 0 rgba(255,255,255,.1),0 8px 28px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14)}
+.mark::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:1;transition:opacity .5s var(--ease);background:radial-gradient(120% 90% at 18% -30%,rgba(255,255,255,.42),transparent 55%),radial-gradient(80% 70% at 100% 130%,rgba(232,193,90,.2),transparent 60%)}
 .mk-rest{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;vertical-align:bottom;transition:max-width .8s var(--ease),opacity .5s var(--ease)}
 .mark.glassy{padding:8px 18px}
 .mark.glassy::before{opacity:1;transform:none}.mark.glassy::after{opacity:1}
 .mark.glassy .mk-rest{max-width:14em;opacity:1}
-.links{display:flex;gap:clamp(12px,2.4vw,32px);list-style:none;margin:0;padding:0}
+.links{display:flex;gap:0;list-style:none;margin:-5px 0;padding:5px;position:relative;isolation:isolate;border-radius:999px}
+.links::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-2;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 45%,rgba(255,255,255,.09));-webkit-backdrop-filter:blur(14px) saturate(180%) brightness(1.08);backdrop-filter:blur(14px) saturate(180%) brightness(1.08);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.12),0 8px 28px rgba(0,0,0,.45);opacity:0;transform:scale(.94);transition:opacity .5s var(--ease),transform .7s cubic-bezier(.3,1.3,.5,1)}
+.links.on::before{opacity:1;transform:none}
+.links li{position:relative;z-index:1}
+.links a{display:block;padding:8px clamp(10px,1.2vw,16px);border-radius:999px}
+.links a.cur{color:var(--frost)}
+.links .lk-ind{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.35);opacity:0;transition:left .65s cubic-bezier(.3,1.25,.45,1),width .5s cubic-bezier(.3,1.25,.45,1),opacity .35s}
+.links .lk-ind.vis{opacity:1}
+.links .lk-ind.jelly{animation:lkJelly .65s ease}
+@keyframes lkJelly{30%{transform:scale(1.16,.86)}65%{transform:scale(.96,1.05)}}
 .links a{font-family:var(--f-m);font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;color:var(--mist);transition:color .3s}
 .links a:hover{color:var(--frost)}
 .edit-btn{font:500 .74rem var(--f-m);text-transform:uppercase;letter-spacing:.12em;color:var(--ink);background:var(--frost);border:0;border-radius:99px;padding:9px 16px;cursor:pointer}
 .edit-btn:hover{background:var(--ice)}
-.progress{position:absolute;left:0;bottom:0;height:1px;width:100%;background:linear-gradient(90deg,var(--au1),var(--au2));transform-origin:0 50%;transform:scaleX(0)}
+.progress{display:none!important;position:absolute;left:0;bottom:0;height:1px;width:100%;background:linear-gradient(90deg,var(--au1),var(--au2));transform-origin:0 50%;transform:scaleX(0)}
 @media (max-width:640px){.links{display:none}}
 
 /* shared */
@@ -88,6 +118,7 @@ main,footer{position:relative;z-index:2;max-width:1400px;margin-inline:auto}
 .status-pill i{width:8px;height:8px;border-radius:50%;background:var(--au1);box-shadow:0 0 0 0 rgba(232,193,90,.6);animation:ping 2.2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(232,193,90,0)}100%{box-shadow:0 0 0 0 rgba(232,193,90,0)}}
 @media (max-width:800px){.hero-meta{grid-template-columns:1fr}}
+@media (max-width:760px){.hero{gap:18px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}.hero-meta{gap:12px;padding-top:18px}.hero-intro{font-size:.95rem}}
 
 /* marquee */
 .marquee{margin-inline:calc(-1*var(--gut));overflow:hidden;border-block:1px solid var(--line);padding-block:22px;margin-top:40px;background:rgba(0,0,0,.5)}
@@ -101,6 +132,15 @@ main,footer{position:relative;z-index:2;max-width:1400px;margin-inline:auto}
 .statement{font-family:var(--f-d);font-weight:500;font-size:clamp(1.7rem,4.4vw,3.8rem);line-height:1.1;letter-spacing:-.02em;margin:0;max-width:20em;font-variation-settings:"wdth" 92;text-wrap:pretty}
 .statement .w{color:var(--frost);opacity:0;filter:blur(8px);transition:opacity .6s var(--ease),filter .6s var(--ease)}
 .statement .w.lit{opacity:1;filter:none}
+.statement .w.emo{position:relative;display:inline-block}
+.emo-g{display:inline-block}
+.statement .w.emo.lit .emo-g{animation:emoPop 1s var(--ease) .2s both}
+@keyframes emoPop{0%{transform:scale(.6) rotate(-12deg);filter:drop-shadow(0 0 0 rgba(255,214,120,0))}45%{transform:scale(1.2) rotate(6deg);filter:drop-shadow(0 0 18px rgba(255,214,120,.95))}100%{transform:none;filter:drop-shadow(0 0 9px rgba(255,214,120,.5))}}
+.spk{position:absolute;width:.3em;height:.3em;background:#FFF3C4;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,214,120,.9))}
+.spk.s1{top:-.12em;right:-.22em}.spk.s2{top:.18em;left:-.26em;width:.2em;height:.2em}.spk.s3{bottom:.02em;right:-.3em;width:.18em;height:.18em}.spk.s4{top:-.34em;left:30%;width:.16em;height:.16em}
+.statement .w.emo.lit .spk{animation:spk .9s ease-out both}
+.statement .w.emo.lit .s1{animation-delay:.4s}.statement .w.emo.lit .s2{animation-delay:.55s}.statement .w.emo.lit .s3{animation-delay:.68s}.statement .w.emo.lit .s4{animation-delay:.82s}
+@keyframes spk{0%{opacity:0;transform:scale(0) rotate(0)}40%{opacity:1;transform:scale(1.15) rotate(45deg)}100%{opacity:0;transform:scale(.2) rotate(110deg)}}
 .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;list-style:none;padding:0}
 .skills li{border:1px solid var(--line2);border-radius:99px;padding:6px 14px;font-size:.88rem;color:var(--mist)}
 
@@ -334,8 +374,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   <div class="hero-top"><p class="eyebrow"><b>Portfolio</b><span id="yearTag"></span></p><span class="chip sample" id="sampleChip" hidden="">Sample content · open Edit to make it yours</span></div>
   <div class="car-spec" id="carSpec" hidden=""></div>
   <p class="car-status" id="carStatus" hidden=""></p>
-  <h1 class="hero-name" id="heroName" aria-label="Kristian"></h1>
-  <div class="hn-glass" id="hnGlass" aria-hidden="true"></div><svg class="hn-svg" width="0" height="0" aria-hidden="true" focusable="false"><clipPath id="hnClip" clipPathUnits="userSpaceOnUse"><text id="hnText"></text></clipPath></svg>
+  <div class="hn-wrap" id="hnWrap"><h1 class="hero-name" id="heroName" aria-label="KRISTIAN"></h1>
+  <div class="hn-glass" id="hnGlass" aria-hidden="true"></div><svg class="hn-svg" width="0" height="0" aria-hidden="true" focusable="false"><clipPath id="hnClip" clipPathUnits="userSpaceOnUse"><text id="hnText"></text></clipPath></svg></div>
   <div class="hero-meta">
    <p class="hero-role" id="heroRole"></p>
    <p class="hero-intro" id="heroIntro"></p>
@@ -394,7 +434,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
  <div class="ed-foot"><span class="ed-msg" id="edMsg">Changes go live for everyone who opens this page.</span><button class="ghost" type="button" id="edCancel">Cancel</button><button class="primary" type="button" id="edSave">Save &amp; publish</button></div>
 </aside>
 </div>
-<script type="application/json" id="state">{"v":1,"sample":false,"profile":{"name":"Kristian","role":"Monitoimimies","status":"Heit koodii","intro":"Meikäl o piru upee octavia. osaan mä duuniiki tehdä.","about":"Just a pawn, playing along, try'na do what's right 🗣️","email":"kristian@black.com","skills":["Creative person","Just a bit autistic","Driving","Fucking around","Finding out"],"links":[],"cta":"Please don't contact me.","ctaSecret":"But if you do, email me.","carLabel":"Horsepower","carValue":"318","carUnit":"hp","car3Value":"296","galleryTitle":"I’m also a mediocre chef 🧑🏼‍🍳","favicon":"favicon.png"},"experience":[{"from":"2024","to":"Now","role":"Field Service Technician","company":"City of Helsinki","place":"Helsinki, Finland","summary":"Laiteasentaja Helsingin kaupungilla","fromM":"9"},{"from":"2023","to":"2023","role":"Motor Vehicle Operator","company":"FInnish Defence Forces","place":"On-Site","summary":"Served in the military for a year","fromM":"1","toM":"12"},{"from":"2022","to":"2022","role":"IT Technician","company":"HUS | Infocare","place":"On-site","summary":"I worked at Infocare (now Onitio) under the HUS account in Proactive Device Replacement. My tasks included replacing old computers and peripherals with new ones, using Active Directory, cross-connects, inventory management, and reaching out to customers.","fromM":"2","toM":"12"},{"from":"2021","to":"2021","role":"Electrician","company":"E-Avenue","place":"On-Site","summary":"","fromM":"9","toM":"12"},{"from":"2019","to":"2019","role":"Intern","company":"Prisma Jumbo","place":"On-Site","summary":"Summer Job, stocked shelves, helped customers. Yadi yadi yada","fromM":"7","toM":"8"},{"from":"2018","to":"2018","role":"Intern","company":"Finnair Sky Shop","place":"On-Site","summary":"Stocked shelves for a week","fromM":"2","toM":"2"}],"holdings":[{"sym":"XPL","amount":100000,"cost":null},{"sym":"ETH","amount":0.2,"cost":null},{"sym":"CRO","amount":146535,"cost":null},{"sym":"SUI","amount":85,"cost":null},{"sym":"BTC","amount":0.00036655,"cost":null},{"sym":"RENDER","amount":10.7832,"cost":null},{"sym":"AVAX","amount":1.83,"cost":null},{"sym":"USDT","amount":22252.49,"cost":null}],"flights":[{"d":"2011-07","a":"FIN","n":"61","f":"HEL","t":"HKG","ac":"Airbus A330-300"},{"d":"2011-07","a":"FIN","n":"8862","f":"HKG","t":"HEL","ac":""},{"d":"2011-12","a":"FIN","n":"961","f":"HEL","t":"DXB","ac":"Boeing 757-200"},{"d":"2011-12","a":"UAE","n":"412","f":"DXB","t":"SYD","ac":"Airbus A380-800"},{"d":"2012-01","a":"FIN","n":"8854","f":"ICN","t":"HEL","ac":""},{"d":"2012-01","a":"KAL","n":"122","f":"SYD","t":"ICN","ac":"Boeing 747-400"},{"d":"2018-03","a":"FIN","n":"141","f":"HEL","t":"BKK","ac":"Airbus A350-900"},{"d":"2018-03","a":"FIN","n":"146","f":"BKK","t":"HEL","ac":"Airbus A350-900"},{"d":"2018-12","a":"FIN","n":"1337","f":"HEL","t":"LHR","ac":"Airbus A321"},{"d":"2018-12","a":"FIN","n":"1336","f":"LHR","t":"HEL","ac":"Airbus A321"},{"d":"2019-02","a":"FIN","n":"7","f":"HEL","t":"MIA","ac":"Airbus A330-300"},{"d":"2019-02","a":"FIN","n":"8","f":"MIA","t":"HEL","ac":"Airbus A330-300"},{"d":"2019-10","a":"FIN","n":"11","f":"HEL","t":"SFO","ac":"Airbus A330-300"},{"d":"2019-10","a":"FIN","n":"12","f":"SFO","t":"HEL","ac":"Airbus A330-300"},{"d":"2022-06","a":"FIN","n":"1301","f":"HEL","t":"AMS","ac":"Airbus A350-900"},{"d":"2022-11","a":"IBE","n":"1653","f":"HEL","t":"BCN","ac":"Airbus A321"},{"d":"2022-11","a":"AAL","n":"839","f":"TPA","t":"DFW","ac":"Boeing 737-800"},{"d":"2022-11","a":"FIN","n":"20","f":"DFW","t":"HEL","ac":"Airbus A350-900"},{"d":"2022-12","a":"FIN","n":"15","f":"HEL","t":"JFK","ac":"Airbus A330-300"},{"d":"2022-12","a":"FIN","n":"16","f":"JFK","t":"HEL","ac":"Airbus A330-300"},{"d":"2023-07","a":"FIN","n":"366","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2024-01","a":"FIN","n":"1739","f":"HEL","t":"LIS","ac":"Airbus A321"},{"d":"2024-01","a":"FIN","n":"1740","f":"LIS","t":"HEL","ac":"Airbus A321"},{"d":"2024-03","a":"FIN","n":"1662","f":"MAD","t":"HEL","ac":"Airbus A321"},{"d":"2024-09","a":"FIN","n":"1141","f":"HEL","t":"WAW","ac":"Airbus A319"},{"d":"2024-09","a":"FIN","n":"1146","f":"WAW","t":"HEL","ac":"Embraer 190"},{"d":"2025-04","a":"CPA","n":"162","f":"SYD","t":"HKG","ac":"Boeing 777-300 ER"},{"d":"2025-04","a":"FIN","n":"100","f":"HKG","t":"HEL","ac":"Airbus A350-900"},{"d":"2025-07","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2025-07","a":"FIN","n":"1401","f":"HEL","t":"MUC","ac":"Airbus A320"},{"d":"2025-08","a":"FIN","n":"1406","f":"MUC","t":"HEL","ac":"Airbus A319"},{"d":"2025-08","a":"FIN","n":"369","f":"HEL","t":"KUO","ac":"ATR 72"},{"d":"2025-10","a":"FIN","n":"1416","f":"FRA","t":"HEL","ac":"Airbus A320"},{"d":"2025-12","a":"FIN","n":"532","f":"RVN","t":"HEL","ac":"Airbus A321"},{"d":"2025-12","a":"FIN","n":"551","f":"HEL","t":"RVN","ac":"Airbus A321"},{"d":"2025-12","a":"FIN","n":"572","f":"KTT","t":"HEL","ac":"Airbus A321"},{"d":"2025-12","a":"FIN","n":"546","f":"RVN","t":"HEL","ac":"Airbus A320"},{"d":"2026-05","a":"FIN","n":"435","f":"HEL","t":"OUL","ac":"Airbus A321"},{"d":"2026-07","a":"FIN","n":"141","f":"HEL","t":"BKK","ac":"Airbus A350-900"},{"d":"2026-07","a":"FIN","n":"142","f":"BKK","t":"HEL","ac":"Airbus A350-900"},{"d":"2026-07","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2026-08","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2026-09","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"}],"settings":{"showAmounts":false,"showFlights":true,"flNote":false,"flTitle":false,"flEyebrow":false,"flLabels":false,"showGallery":true,"order":["about","experience","gallery","portfolio","flights"]},"lastPrices":{"at":1796301989694,"p":{"XPL":{"price":0.04599,"change":-0.0163},"ETH":{"price":1506.13,"change":-0.1045},"CRO":{"price":0.03324,"change":-0.1262},"SUI":{"price":0.59964,"change":-0.1101},"BTC":{"price":51342.34,"change":-0.1434},"RENDER":{"price":1.19,"change":-0.0782},"AVAX":{"price":5.909,"change":-0.0955},"USDT":{"price":0.99829,"change":-0.0007}}},"gallery":[{"src":"gallery/1.jpg","cap":""},{"src":"gallery/2.jpg","cap":""},{"src":"gallery/3.jpg","cap":""},{"src":"gallery/4.jpg","cap":""},{"src":"gallery/5.jpg","cap":""},{"src":"gallery/6.jpg","cap":""}]}</script>
+<script type="application/json" id="state">{"v":1,"sample":false,"profile":{"name":"KRISTIAN","role":"Monitoimimies","status":"Heit koodii","intro":"Meikäl o piru upee octavia. osaan mä duuniiki tehdä.","about":"Just a pawn, playing along, try'na do what's right ♟️","email":"kristian@black.com","skills":["Creative person","Just a bit autistic","Driving","Fucking around","Finding out"],"links":[],"cta":"Please don't contact me.","ctaSecret":"But if you do, email me.","carLabel":"Horsepower","carValue":"318","carUnit":"hp","car3Value":"296","galleryTitle":"I’m also a mediocre chef 🧑🏼‍🍳","favicon":"favicon.png"},"experience":[{"from":"2024","to":"Now","role":"Field Service Technician","company":"City of Helsinki","place":"Helsinki, Finland","summary":"Laiteasentaja Helsingin kaupungilla","fromM":"9"},{"from":"2023","to":"2023","role":"Motor Vehicle Operator","company":"FInnish Defence Forces","place":"On-Site","summary":"Served in the military for a year","fromM":"1","toM":"12"},{"from":"2022","to":"2022","role":"IT Technician","company":"HUS | Infocare","place":"On-site","summary":"I worked at Infocare (now Onitio) under the HUS account in Proactive Device Replacement. My tasks included replacing old computers and peripherals with new ones, using Active Directory, cross-connects, inventory management, and reaching out to customers.","fromM":"2","toM":"12"},{"from":"2021","to":"2021","role":"Electrician","company":"E-Avenue","place":"On-Site","summary":"","fromM":"9","toM":"12"},{"from":"2019","to":"2019","role":"Intern","company":"Prisma Jumbo","place":"On-Site","summary":"Summer Job, stocked shelves, helped customers. Yadi yadi yada","fromM":"7","toM":"8"},{"from":"2018","to":"2018","role":"Intern","company":"Finnair Sky Shop","place":"On-Site","summary":"Stocked shelves for a week","fromM":"2","toM":"2"}],"holdings":[{"sym":"XPL","amount":100000,"cost":null},{"sym":"ETH","amount":0.2,"cost":null},{"sym":"CRO","amount":148000,"cost":null},{"sym":"SUI","amount":79.0887,"cost":null},{"sym":"BTC","amount":0.00036655,"cost":null},{"sym":"RENDER","amount":10.7832,"cost":null},{"sym":"AVAX","amount":1.83,"cost":null},{"sym":"USDT","amount":22252.49,"cost":null}],"flights":[{"d":"2011-07","a":"FIN","n":"61","f":"HEL","t":"HKG","ac":"Airbus A330-300"},{"d":"2011-07","a":"FIN","n":"8862","f":"HKG","t":"HEL","ac":""},{"d":"2011-12","a":"FIN","n":"961","f":"HEL","t":"DXB","ac":"Boeing 757-200"},{"d":"2011-12","a":"UAE","n":"412","f":"DXB","t":"SYD","ac":"Airbus A380-800"},{"d":"2012-01","a":"FIN","n":"8854","f":"ICN","t":"HEL","ac":""},{"d":"2012-01","a":"KAL","n":"122","f":"SYD","t":"ICN","ac":"Boeing 747-400"},{"d":"2018-03","a":"FIN","n":"141","f":"HEL","t":"BKK","ac":"Airbus A350-900"},{"d":"2018-03","a":"FIN","n":"146","f":"BKK","t":"HEL","ac":"Airbus A350-900"},{"d":"2018-12","a":"FIN","n":"1337","f":"HEL","t":"LHR","ac":"Airbus A321"},{"d":"2018-12","a":"FIN","n":"1336","f":"LHR","t":"HEL","ac":"Airbus A321"},{"d":"2019-02","a":"FIN","n":"7","f":"HEL","t":"MIA","ac":"Airbus A330-300"},{"d":"2019-02","a":"FIN","n":"8","f":"MIA","t":"HEL","ac":"Airbus A330-300"},{"d":"2019-10","a":"FIN","n":"11","f":"HEL","t":"SFO","ac":"Airbus A330-300"},{"d":"2019-10","a":"FIN","n":"12","f":"SFO","t":"HEL","ac":"Airbus A330-300"},{"d":"2022-06","a":"FIN","n":"1301","f":"HEL","t":"AMS","ac":"Airbus A350-900"},{"d":"2022-11","a":"IBE","n":"1653","f":"HEL","t":"BCN","ac":"Airbus A321"},{"d":"2022-11","a":"AAL","n":"839","f":"TPA","t":"DFW","ac":"Boeing 737-800"},{"d":"2022-11","a":"FIN","n":"20","f":"DFW","t":"HEL","ac":"Airbus A350-900"},{"d":"2022-12","a":"FIN","n":"15","f":"HEL","t":"JFK","ac":"Airbus A330-300"},{"d":"2022-12","a":"FIN","n":"16","f":"JFK","t":"HEL","ac":"Airbus A330-300"},{"d":"2023-07","a":"FIN","n":"366","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2024-01","a":"FIN","n":"1739","f":"HEL","t":"LIS","ac":"Airbus A321"},{"d":"2024-01","a":"FIN","n":"1740","f":"LIS","t":"HEL","ac":"Airbus A321"},{"d":"2024-03","a":"FIN","n":"1662","f":"MAD","t":"HEL","ac":"Airbus A321"},{"d":"2024-09","a":"FIN","n":"1141","f":"HEL","t":"WAW","ac":"Airbus A319"},{"d":"2024-09","a":"FIN","n":"1146","f":"WAW","t":"HEL","ac":"Embraer 190"},{"d":"2025-04","a":"CPA","n":"162","f":"SYD","t":"HKG","ac":"Boeing 777-300 ER"},{"d":"2025-04","a":"FIN","n":"100","f":"HKG","t":"HEL","ac":"Airbus A350-900"},{"d":"2025-07","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2025-07","a":"FIN","n":"1401","f":"HEL","t":"MUC","ac":"Airbus A320"},{"d":"2025-08","a":"FIN","n":"1406","f":"MUC","t":"HEL","ac":"Airbus A319"},{"d":"2025-08","a":"FIN","n":"369","f":"HEL","t":"KUO","ac":"ATR 72"},{"d":"2025-10","a":"FIN","n":"1416","f":"FRA","t":"HEL","ac":"Airbus A320"},{"d":"2025-12","a":"FIN","n":"532","f":"RVN","t":"HEL","ac":"Airbus A321"},{"d":"2025-12","a":"FIN","n":"551","f":"HEL","t":"RVN","ac":"Airbus A321"},{"d":"2025-12","a":"FIN","n":"572","f":"KTT","t":"HEL","ac":"Airbus A321"},{"d":"2025-12","a":"FIN","n":"546","f":"RVN","t":"HEL","ac":"Airbus A320"},{"d":"2026-05","a":"FIN","n":"435","f":"HEL","t":"OUL","ac":"Airbus A321"},{"d":"2026-07","a":"FIN","n":"141","f":"HEL","t":"BKK","ac":"Airbus A350-900"},{"d":"2026-07","a":"FIN","n":"142","f":"BKK","t":"HEL","ac":"Airbus A350-900"},{"d":"2026-07","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2026-08","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"},{"d":"2026-09","a":"FIN","n":"370","f":"KUO","t":"HEL","ac":"ATR 72"}],"settings":{"showAmounts":false,"showFlights":true,"flNote":false,"flTitle":false,"flEyebrow":false,"flLabels":false,"showGallery":true,"order":["about","experience","gallery","portfolio","flights"]},"lastPrices":{"at":1796379760910,"p":{"XPL":{"price":0.04607,"change":0.0267},"ETH":{"price":1573.47,"change":0.0263},"CRO":{"price":0.03546,"change":0.016},"SUI":{"price":0.63816,"change":0.0304},"BTC":{"price":51360.81,"change":-0.0415},"RENDER":{"price":1.1999,"change":-0.0182},"AVAX":{"price":6.113,"change":0.0139},"USDT":{"price":0.99874,"change":0.0002}}},"gallery":[{"src":"gallery/1.jpg","cap":""},{"src":"gallery/2.jpg","cap":""},{"src":"gallery/3.jpg","cap":""},{"src":"gallery/4.jpg","cap":""},{"src":"gallery/5.jpg","cap":""},{"src":"gallery/6.jpg","cap":""}]}</script>
 <script src="vendor/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="vendor/GLTFLoader.js"></script>
@@ -447,7 +487,8 @@ function renderProfile(){
  var sk=(p.skills||[]).filter(Boolean);
  var t=sk.length?sk:[p.role||name];var run=t.concat(t,t);
  $("#track").innerHTML=run.concat(run).map(function(s){return"<span>"+esc(s)+"</span>"}).join("");
- $("#statement").innerHTML=(p.about||"").split(/\s+/).filter(Boolean).map(function(w){return'<span class="w">'+esc(w)+"</span> "}).join("");
+ var aw=(p.about||"").split(/\s+/).filter(Boolean),emoRe=/\p{Extended_Pictographic}/u,ei=-1;for(var q=aw.length-1;q>=0;q--)if(emoRe.test(aw[q])){ei=q;break}
+ $("#statement").innerHTML=aw.map(function(w,q){return q===ei?'<span class="w emo"><span class="emo-g">'+esc(w)+'</span><i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i><i class="spk s4"></i></span> ':'<span class="w">'+esc(w)+"</span> "}).join("");
  var ct=(p.cta==null?"Let's build\nsomething alive.":String(p.cta)).trim(),cm=ct.match(/^([\s\S]*?)(\S+)$/),ce=$("#ctaTitle");
  ce.hidden=!ct;if(ct)ce.innerHTML=esc(cm?cm[1]:"").replace(/\n/g,"<br>")+"<em>"+esc(cm?cm[2]:ct)+"</em>";
  var sec=(p.ctaSecret==null?"Okay fine, say hi.":String(p.ctaSecret)).trim();$("#ctaSecret").innerHTML=esc(sec).replace(/\n/g,"<br>");$("#ctaWrap").classList.toggle("has-secret",!!sec&&!!ct);
@@ -483,7 +524,7 @@ function renderSpec(){
 function fitName(){
  var h=$("#heroName");if(!h)return;var hero=$("#hero");
  h.style.fontSize="100px";hero.style.setProperty("--wd",150);
- var w=h.scrollWidth,target=h.parentElement.clientWidth;
+ var w=h.scrollWidth,cs=getComputedStyle(hero),target=hero.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
  if(w>0)h.style.fontSize=Math.min(100*target/w*0.985,340)+"px";
 }
 /* experience rail: particle trail streaming from the current position */
@@ -997,17 +1038,107 @@ var last=performance.now(),lastY=0,vel=0,cx=-99,cy=-99,px=-99,py=-99,cursor=$("#
 var useCursor=!reduce&&matchMedia("(pointer:fine)").matches;
 if(useCursor){cursor.hidden=false;document.addEventListener("pointerover",function(e){var cl=e.target.closest?e.target:null;cursor.classList.toggle("gone",!!(cl&&cl.closest("#ctaWrap")));cursor.classList.toggle("big",!!(cl&&cl.closest("a,button,input,textarea,label")))})}
 addEventListener("pointermove",function(e){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;px=e.clientX;py=e.clientY});
-var HN={key:"",g:-1};
+var HN={key:"",g:-1},HM={s:1,f:1},NG={act:undefined,w:0};
+/* nav links: a glass bar forms on scroll and a small glass bubble slides to the section you're reading */
+function navGlass(y,vh){var ul=document.querySelector(".nav .links");if(!ul||!ul.offsetWidth)return;
+ var on=y>Math.min(160,vh*.2);if(ul.classList.contains("on")!==on)ul.classList.toggle("on",on);
+ var ind=ul.querySelector(".lk-ind");if(!ind){ind=document.createElement("li");ind.className="lk-ind";ind.setAttribute("aria-hidden","true");ul.appendChild(ind)}
+ var act=null,best=-1e9;ul.querySelectorAll("a[data-go]").forEach(function(l){var s=document.getElementById(l.getAttribute("data-go"));if(!s||s.hidden||s.closest("[hidden]"))return;var t=s.getBoundingClientRect().top;if(t<vh*.45&&t>best){best=t;act=l}});
+ if(!on)act=null;
+ if(act===NG.act&&innerWidth===NG.w)return;var moved=NG.act&&act&&act!==NG.act;NG.act=act;NG.w=innerWidth;
+ ul.querySelectorAll("a[data-go]").forEach(function(l){l.classList.toggle("cur",l===act)});
+ if(act){var lr=act.getBoundingClientRect(),ur=ul.getBoundingClientRect();ind.style.left=(lr.left-ur.left).toFixed(1)+"px";ind.style.width=lr.width.toFixed(1)+"px";ind.classList.add("vis");
+  if(moved&&!reduce){ind.classList.remove("jelly");void ind.offsetWidth;ind.classList.add("jelly")}}
+ else ind.classList.remove("vis")}
+function mkBurst(mk){var r=mk.getBoundingClientRect(),cs=getComputedStyle(mk),box=document.createElement("div");
+ box.style.cssText="position:fixed;inset:0;z-index:45;pointer-events:none;overflow:visible";document.body.appendChild(box);
+ var skin=document.createElement("div");skin.style.cssText="position:absolute;left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px;border-radius:"+cs.borderRadius+";border:1.5px solid rgba(255,255,255,.75);background:radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.35),rgba(255,255,255,.06) 60%);box-shadow:0 0 18px rgba(255,255,255,.35)";box.appendChild(skin);
+ skin.animate([{transform:"scale(1)",opacity:1},{transform:"scale(1.12)",opacity:.9,offset:.25},{transform:"scale(1.45)",opacity:0}],{duration:340,easing:"cubic-bezier(.2,.8,.3,1)",fill:"forwards"});
+ var cx=r.left+r.width/2,cy=r.top+r.height/2,n=18;
+ for(var i=0;i<n;i++){var a=i/n*6.283+Math.random()*.3,ex=Math.cos(a)*r.width/2,ey=Math.sin(a)*r.height/2,d=document.createElement("i"),sz=2+Math.random()*5,sp=50+Math.random()*90,dx=Math.cos(a)*sp,dy=Math.sin(a)*sp*.9,g=30+Math.random()*50,du=520+Math.random()*420;
+  d.style.cssText="position:absolute;left:"+(cx+ex-sz/2)+"px;top:"+(cy+ey-sz/2)+"px;width:"+sz+"px;height:"+sz+"px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,rgba(255,255,255,.55) 45%,rgba(255,255,255,.08));box-shadow:0 0 6px rgba(255,255,255,.6)";box.appendChild(d);
+  d.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+(dx*.62).toFixed(1)+"px,"+(dy*.62+g*.25).toFixed(1)+"px) scale(.9)",opacity:.95,offset:.45},{transform:"translate("+dx.toFixed(1)+"px,"+(dy+g).toFixed(1)+"px) scale(.25)",opacity:0}],{duration:du,easing:"cubic-bezier(.15,.7,.4,1)",fill:"forwards"})}
+ setTimeout(function(){box.remove()},1100)}
+/* big name flies up and shrinks into the logo in the top-left corner */
+function hnMorph(y,vh){var w=$("#hnWrap"),h=$("#heroName"),mk=$("#mark"),nav=document.querySelector(".nav");if(!w||!h||!mk)return 0;
+ var sm=function(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+ var land=function(e){var now=performance.now(),dt=Math.min((now-(HM.t||now))/1000,.1);HM.t=now;
+  if(!HM.sl){HM.sl=1;HM.lt=now;addEventListener("scroll",function(){HM.lt=performance.now()},{passive:true})}var idle=now-HM.lt>650;
+  /* how open the bubble wants to be: grows as the name approaches; if scrolling stops before the name is inside, it closes */
+  var tgt=e>=.95?1:(idle||HM.hold?0:sm(.02,.62,e)),k=tgt<HM.b&&idle?4.5:12;HM.b=HM.b==null?tgt:HM.b+(tgt-HM.b)*(1-Math.exp(-dt*k));if(Math.abs(HM.b-tgt)<.002)HM.b=tgt;
+  var o=HM.b,landed=e>=.97,bvt=HM.burst?0:1;HM.bv=HM.bv==null?bvt:HM.bv+(bvt-HM.bv)*Math.min(1,dt*4.5);if(HM.bv>.995)HM.bv=1;var bv=HM.bv,drive=(e>0||bv<1)&&!landed;
+  if(mk.classList.contains("mk-drive")!==drive)mk.classList.toggle("mk-drive",drive);
+  if(mk.classList.contains("glassy")!==landed)mk.classList.toggle("glassy",landed);
+  if(landed&&!HM.landed&&!reduce){mk.classList.remove("gulp");void mk.offsetWidth;mk.classList.add("gulp")}HM.landed=landed;
+  nav.classList.toggle("morphing",e>0&&!landed);mk.style.opacity="";
+  if(drive){var rest=mk.querySelector(".mk-rest");if(rest&&!HM.rw){rest.style.maxWidth="none";HM.rw=rest.scrollWidth;rest.style.maxWidth=""}
+   var near=sm(.6,.9,e)*o,push=Math.sin(Math.PI*sm(.88,.97,e))*o,txt=e>=.9?sm(.9,.97,e):Math.max(0,1-o*3),
+    sx=1-.04*near+.14*push,sy=1+.1*near-.12*push;
+   var bq=bv<1?1-Math.pow(1-bv,3):1,bs=bv<1?.35+.65*bq+Math.sin(Math.PI*bq)*.08:1;mk.style.setProperty("--bo",bq.toFixed(3));if(bv<1){txt*=bq;mk.style.setProperty("--bsx",(sx*bs).toFixed(4))}mk.style.setProperty("--bp",(12+o*6).toFixed(2)+"px");
+   mk.style.setProperty("--bw",((HM.rw||60)*(e>=.9?1:o)).toFixed(1)+"px");
+   if(bv>=1)mk.style.setProperty("--bsx",sx.toFixed(4));mk.style.setProperty("--bsy",(sy*(bv<1?bs:1)).toFixed(4));
+   mk.style.setProperty("--bt",txt.toFixed(3));mk.style.setProperty("--br",(e>=.9?txt:0).toFixed(3));mk.style.setProperty("--bg",(near*(1-push*.5)).toFixed(3))}};
+ if(!mk._gl){mk._gl=1;mk.addEventListener("animationend",function(ev){if(ev.animationName==="mkGulp")mk.classList.remove("gulp")})}
+ if(reduce){w.style.transform="";HM.s=1;HM.f=1;var r0=y>Math.min(160,vh*.2)?1:0;if(mk.classList.contains("glassy")!==!!r0)mk.classList.toggle("glassy",!!r0);return 0}
+ var hr=$("#hero").getBoundingClientRect(),nl=hr.left+w.offsetLeft,nt=hr.top+w.offsetTop,fs=parseFloat(getComputedStyle(h).fontSize)||100,
+  mr=mk.getBoundingClientRect(),tf=parseFloat(getComputedStyle(mk).fontSize)||20,ncs=getComputedStyle(nav),
+  tx=nav.getBoundingClientRect().left+parseFloat(ncs.paddingLeft)+18,ty=mr.top+((mk.classList.contains("tense")?HM.mh:0)||(HM.mh=mr.height))/2,cy=fs*.46,ts=tf/fs*1.05;
+ var D=Math.max(220,Math.min(vh*.85,nt+y+cy-ty)),p=Math.max(0,Math.min(1,y/D)),er=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+ /* magnet: once the name is very close, the bubble pulls it in on its own; scrolling back a bit releases it */
+ var mnow=performance.now(),mdt=Math.min((mnow-(HM.mt||mnow))/1000,.1);HM.mt=mnow;
+ if(!HM.mg&&er>=.9&&er>=(HM.er||0))HM.mg={t0:mnow,v0:HM.ve==null?er:HM.ve};
+ var rel=false;if(HM.mg&&er<.78){HM.mg=null;rel=true}HM.er=er;
+ /* tension: scrolling back up while held, the name pushes against the bubble trying to escape */
+ var tau=0;if(HM.mg){HM.mx=Math.max(HM.mx||0,er);if(er<HM.mx)tau=Math.min(1,(HM.mx-er)/Math.max(.04,HM.mx-.78))}else HM.mx=0;
+ var e,mq=0;
+ if(HM.mg){var mt=Math.min(1,(mnow-HM.mg.t0)/460);e=Math.max(er,HM.mg.v0+(1-HM.mg.v0)*mt*mt*mt);mq=Math.sin(Math.PI*mt)*(1-HM.mg.v0)*6}
+ else{var ef=er>.83?.83+(er-.83)*.45:er;e=HM.ve==null?ef:HM.ve+(ef-HM.ve)*Math.min(1,mdt*14);if(Math.abs(e-ef)<.001)e=ef}
+ HM.ve=e;mq=Math.min(1,mq);
+ /* while it struggles, the big name hangs out of the bubble, lined up with the text being pushed down inside it */
+ var eh=e,hang=0;
+ /* when it breaks free, the big name starts exactly where the stretched text in the bubble was, so there is only ever one name */
+ if(rel&&HM.fz){var mbx=mk.getBoundingClientRect(),pl=parseFloat(getComputedStyle(mk).paddingLeft)||18,rs=HM.fz/fs;HM.ro={t0:mnow,s:rs,x:mbx.left+pl-nl,y:mbx.top+mbx.height/2-cy*rs-nt}}
+ var s=1+(ts-1)*eh,dx=(tx-nl)*eh,dy=(nt+cy)+(ty-nt-cy)*eh-cy*s-nt;
+ if(HM.ro){var rk=Math.min(1,(mnow-HM.ro.t0)/320);if(rk>=1)HM.ro=null;else{rk=1-Math.pow(1-rk,3);s=HM.ro.s+(s-HM.ro.s)*rk;dx=HM.ro.x+(dx-HM.ro.x)*rk;dy=HM.ro.y+(dy-HM.ro.y)*rk}}
+ /* collision: the name's top presses into the bubble's underside and dents it before the magnet takes over */
+ var dd=0,dw=0,cq=0;
+ if(!HM.mg&&e>.3&&e<.97&&mk.classList.contains("mk-drive")&&!reduce){var nTop=nt+dy+fs*.1*s,nL=nl+dx,nR=nL+h.scrollWidth*s,ov=mr.bottom-nTop,ix=Math.min(nR,mr.right)-Math.max(nL,mr.left);
+  if(ov>0&&ix>0){var o2=HM.b||0;dd=Math.min(ov*1.6+(er>.83?(er-.83)*90:0),mr.height*.45)*o2;dw=Math.max(8,ix*.5);cq=dd/(mr.height*.45)}}
+ HM.dd=HM.dd==null?dd:HM.dd+(dd-HM.dd)*Math.min(1,mdt*20);if(HM.dd<.2)HM.dd=0;
+ var dent=HM.dd>1.2;if(mk.classList.contains("dent")!==dent)mk.classList.toggle("dent",dent);mk.style.setProperty("--dd",HM.dd.toFixed(2)+"px");mk.style.setProperty("--dw",(dw||HM.dw||20).toFixed(1)+"px");if(dw)HM.dw=dw;
+ var csq=Math.min(1,HM.dd/18)*.1;
+ w.style.transform=e>0?"translate3d("+dx.toFixed(2)+"px,"+dy.toFixed(2)+"px,0) scale("+s.toFixed(5)+")"+(mq>0?" scale("+(1-.08*mq).toFixed(4)+","+(1+.16*mq).toFixed(4)+")":"")+(csq>0?" scale("+(1+csq*.4).toFixed(4)+","+(1-csq).toFixed(4)+")":""):"";
+ w.style.visibility=eh>=1&&!hang?"hidden":"";
+ HM.s=s;HM.f=HM.ro?1:(e<.8?1:Math.max(0,1-(e-.8)/.2));
+ /* breaking free pops the bubble; it re-forms when you scroll back down towards it, or near the top */
+ if(rel&&!reduce){mkBurst(mk);HM.burst=true;HM.bt0=mnow;HM.bv=0;HM.b=0;HM.hold=true;HM.bmin=er}
+ /* after the pop, a small round "K." bubble gently re-forms in the corner; it opens again once you scroll back towards it */
+ if(HM.burst&&mnow-HM.bt0>420)HM.burst=false;
+ if(HM.hold){HM.bmin=Math.min(HM.bmin,er);if(er>HM.bmin+.05||e<.02)HM.hold=false}
+ land(e);
+ var tense=tau>.002&&e>=.97&&!reduce,tq=tau*tau*(3-2*tau);
+ /* struggle lasts 5s at most: then the name gives up and settles; pulling further up starts a new struggle */
+ if(tense){if(!HM.ts||(HM.gu!=null&&tq>HM.gu+.06)){HM.ts=mnow;HM.gu=null}if(HM.gu==null&&mnow-HM.ts>5000)HM.gu=tq}else{HM.ts=0;HM.gu=null}
+ var tgtv=tense&&HM.gu==null?tq:0;HM.tv=HM.tv==null?tgtv:HM.tv+(tgtv-HM.tv)*Math.min(1,mdt*(tgtv<HM.tv&&HM.gu!=null?5:18));if(HM.tv<.002)HM.tv=0;
+ var show=tense&&HM.tv>0;if(mk.classList.contains("tense")!==show)mk.classList.toggle("tense",show);
+ if(show){var tv=HM.tv,kq=Math.min(1,tv*1.25),jit=HM.gu==null?Math.sin(mnow*.032)*Math.sin(mnow*.011)*2.4*tv:0,
+  fz=20+15*kq,gr=1.6*(fz-20),pr=18+48*kq-jit,pl=18+jit;HM.fz=fz;
+  /* the text inside grows into the same lettering as the big name, and the bubble stretches out to the right */
+  mk.style.setProperty("--fz",fz.toFixed(2)+"px");mk.style.setProperty("--gr",gr.toFixed(2)+"px");mk.style.setProperty("--pr",pr.toFixed(2)+"px");mk.style.setProperty("--pl",pl.toFixed(2)+"px");mk.style.setProperty("--dot",(1-Math.min(1,kq*2.5)).toFixed(3));
+  var mb=mk.getBoundingClientRect(),W=mb.width,H=mb.height,hr=H/2,rr=hr+(W*.36-hr)*kq;
+  mk.style.setProperty("--rad",hr.toFixed(1)+"px "+rr.toFixed(1)+"px "+rr.toFixed(1)+"px "+hr.toFixed(1)+"px / "+hr.toFixed(1)+"px")}else HM.fz=0;
+ HM.wt=tense;
+ return e}
 function hnGlass(y,vh){var h=$("#heroName"),gl=$("#hnGlass");if(!h||!gl)return;
  var g=reduce?0:clamp((y-40)/(vh*.28),0,1);
- if(g!==HN.g){HN.g=g;h.style.opacity=(1-g*.94).toFixed(3);gl.style.opacity=g.toFixed(3)}
+ var F=HM.f==null?1:HM.f,gk=g+"|"+F;if(gk!==HN.g){HN.g=gk;h.style.opacity=((1-g*.94)*F).toFixed(3);gl.style.opacity=(g*F).toFixed(3)}
  if(g<=0)return;
  var hb=h.getBoundingClientRect();if(hb.bottom<0)return;
- var hero=$("#hero"),rb=hero.getBoundingClientRect(),cs=getComputedStyle(h),wd=hero.style.getPropertyValue("--wd")||"150",key=cs.fontSize+"|"+wd+"|"+Math.round(hb.width)+"|"+Math.round(hb.left)+"|"+Math.round(hb.top-rb.top);
+ var hero=$("#hero"),S=HM.s||1,rb=($("#hnWrap")||hero).getBoundingClientRect(),cs=getComputedStyle(h),wd=hero.style.getPropertyValue("--wd")||"150",key=cs.fontSize+"|"+wd+"|"+Math.round(hb.width/S)+"|"+Math.round((hb.left-rb.left)/S)+"|"+Math.round((hb.top-rb.top)/S);
  if(key===HN.key)return;HN.key=key;
- gl.style.left=(hb.left-rb.left)+"px";gl.style.top=(hb.top-rb.top)+"px";gl.style.width=hb.width+"px";gl.style.height=(hb.height+hb.height*.1)+"px";
- var bl=h.querySelector(".hn-bl"),base=bl?bl.getBoundingClientRect().top-hb.top:hb.height*.8,xs=[],chars="";
- Array.prototype.forEach.call(h.querySelectorAll(".ch>span"),function(sp){var r=sp.getBoundingClientRect();xs.push((r.left-hb.left).toFixed(1));chars+=(sp.textContent||" ").toUpperCase()});
+ gl.style.left=((hb.left-rb.left)/S)+"px";gl.style.top=((hb.top-rb.top)/S)+"px";gl.style.width=(hb.width/S)+"px";gl.style.height=(hb.height*1.1/S)+"px";
+ var bl=h.querySelector(".hn-bl"),base=bl?(bl.getBoundingClientRect().top-hb.top)/S:hb.height*.8/S,xs=[],chars="";
+ Array.prototype.forEach.call(h.querySelectorAll(".ch>span"),function(sp){var r=sp.getBoundingClientRect();xs.push(((r.left-hb.left)/S).toFixed(1));chars+=(sp.textContent||" ").toUpperCase()});
  var t=$("#hnText");t.textContent=chars;t.setAttribute("x",xs.join(" "));t.setAttribute("y",base.toFixed(1));
  t.setAttribute("style","font-family:"+cs.fontFamily.replace(/"/g,"'")+";font-size:"+cs.fontSize+";font-weight:"+cs.fontWeight+";font-variation-settings:'wdth' "+wd+";letter-spacing:0");
 }
@@ -1030,8 +1161,7 @@ function frame(now){
  vel+=((y-lastY)/Math.max(dt,.001)/1000-vel)*.1;lastY=y;
  $("#progress").style.transform="scaleX("+(max>0?y/max:0)+")";
  var hero=$("#hero"),hp=clamp(y/(hero.offsetHeight*.85),0,1);
- hero.style.setProperty("--wd",(150-hp*80).toFixed(1));hnGlass(y,vh);
- var mk=$("#mark"),gz=y>Math.min(160,vh*.2);if(mk.classList.contains("glassy")!==gz)mk.classList.toggle("glassy",gz);
+ var me=hnMorph(y,vh);navGlass(y,vh);hero.style.setProperty("--wd",(150-me*30).toFixed(1));hnGlass(y,vh);
  var st=$("#statement"),rc=st.getBoundingClientRect();
  if(rc.top<vh&&rc.bottom>0){var pr=clamp((vh*.85-rc.top)/(rc.height+vh*.35),0,1),ws=st.children,n=Math.round(pr*ws.length);for(var i=0;i<ws.length;i++)ws[i].classList.toggle("lit",i<n)}
  var xl=$("#xpList"),xb=xl.getBoundingClientRect();
